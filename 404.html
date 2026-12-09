@@ -12,27 +12,33 @@
     <link rel="stylesheet" href="/css/style.css">
   </head>
   <body>
-    <a href="#contenu">Aller au contenu principal</a>
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
 
-    <header>
-      <a href="/">
+    <header class="en-tete">
+      <a class="en-tete__logo" href="/">
         <img src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
         <span>Les Semelles du Lomont</span>
       </a>
 
-      <button type="button" popovertarget="menu-principal">
+      <button class="en-tete__bouton" type="button" popovertarget="menu-principal">
         <img src="/assets/icons/menu.svg" alt="Ouvrir le menu" width="24" height="24">
       </button>
 
-      <nav id="menu-principal" popover aria-label="Navigation principale">
-        <button type="button" popovertarget="menu-principal" popovertargetaction="hide">
-          <img src="/assets/icons/fermer-clair.svg" alt="Fermer le menu" width="24" height="24">
-        </button>
-        <ul>
-          <li><a href="/index.html">Accueil</a></li>
-          <li><a href="/sorties.html">Les sorties</a></li>
-          <li><a href="/le-club.html">Le club</a></li>
-          <li><a href="/contact.html">Contact et adhésion</a></li>
+      <nav class="menu" id="menu-principal" popover aria-label="Navigation principale">
+        <div class="menu__entete">
+          <p class="menu__logo" aria-hidden="true">
+            <img src="/assets/icons/logo-boussole-clair.svg" alt="" width="24" height="24">
+            Les Semelles du Lomont
+          </p>
+          <button class="menu__fermer" type="button" popovertarget="menu-principal" popovertargetaction="hide">
+            <img src="/assets/icons/fermer-clair.svg" alt="Fermer le menu" width="24" height="24">
+          </button>
+        </div>
+        <ul class="menu__liste">
+          <li><a class="menu__lien" href="/index.html">Accueil</a></li>
+          <li><a class="menu__lien" href="/sorties.html">Les sorties</a></li>
+          <li><a class="menu__lien" href="/le-club.html">Le club</a></li>
+          <li><a class="menu__lien" href="/contact.html">Contact et adhésion</a></li>
         </ul>
       </nav>
     </header>
@@ -60,40 +66,40 @@
       </p>
     </main>
 
-    <footer>
-      <svg aria-hidden="true" focusable="false" width="360" height="28" viewBox="0 0 360 28" preserveAspectRatio="none">
+    <footer class="pied-de-page">
+      <svg class="vague vague--vers-sombre pied-de-page__vague" aria-hidden="true" focusable="false" width="360" height="28" viewBox="0 0 360 28" preserveAspectRatio="none">
         <path d="M0 14C45 0 90 0 135 12C180 24 225 28 270 14C315 0 330 2 360 10V28H0V14Z" fill="currentColor"/>
       </svg>
 
-      <a href="/">
+      <a class="pied-de-page__logo" href="/">
         <img src="/assets/icons/logo-boussole-clair.svg" alt="" width="24" height="24">
         <span>Les Semelles du Lomont</span>
       </a>
 
-      <address>
-        <p><strong>Club de randonnée</strong></p>
-        <p>Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans</p>
-        <p>permanence le vendredi, 18 h – 20 h</p>
-        <p>
+      <address class="pied-de-page__adresse">
+        <p class="pied-de-page__ligne pied-de-page__ligne--club"><strong>Club de randonnée</strong></p>
+        <p class="pied-de-page__ligne">Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans</p>
+        <p class="pied-de-page__ligne">permanence le vendredi, 18 h – 20 h</p>
+        <p class="pied-de-page__contact pied-de-page__contact--premier">
           <img src="/assets/icons/courriel-clair.svg" alt="Courriel" width="20" height="20">
-          <a href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
+          <a class="pied-de-page__contact-lien" href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
         </p>
-        <p>
+        <p class="pied-de-page__contact">
           <img src="/assets/icons/telephone-clair.svg" alt="Téléphone" width="20" height="20">
-          <a href="tel:+33353010044">03 53 01 00 44</a>
+          <a class="pied-de-page__contact-lien" href="tel:+33353010044">03 53 01 00 44</a>
         </p>
       </address>
 
-      <nav aria-label="Navigation secondaire">
-        <ul>
-          <li><a href="/sorties.html">Les sorties</a></li>
-          <li><a href="/le-club.html">Le club</a></li>
-          <li><a href="/contact.html">Contact et adhésion</a></li>
-          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+      <nav class="pied-de-page__nav" aria-label="Navigation secondaire">
+        <ul class="pied-de-page__liste">
+          <li><a class="pied-de-page__lien" href="/sorties.html">Les sorties</a></li>
+          <li><a class="pied-de-page__lien" href="/le-club.html">Le club</a></li>
+          <li><a class="pied-de-page__lien" href="/contact.html">Contact et adhésion</a></li>
+          <li><a class="pied-de-page__lien" href="/mentions-legales.html">Mentions légales</a></li>
         </ul>
       </nav>
 
-      <p><small>© 2027 Les Semelles du Lomont — association loi 1901</small></p>
+      <p class="pied-de-page__copyright"><small>© 2027 Les Semelles du Lomont — association loi 1901</small></p>
     </footer>
   </body>
 </html>

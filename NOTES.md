@@ -19,6 +19,21 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 
 ## Le CSS
 
+- Une seule feuille, `css/style.css`, en 4 parties commentées (variables, bases, blocs, utilitaires), comme au TP 4.
+- Variables : la palette de la charte d’abord, puis les rôles repris de la collection « Charte » de Figma (`--surface`, `--surface-alt`, `--texte`, `--texte-doux`, `--accent`…), jamais nommés par leur couleur. Les tailles de texte, l’échelle d’espacement (4 à 64 px, en `rem`) et les rayons viennent aussi de Figma. Seules `--gouttiere` (24 px) et `--cible` (44 px) restent en `px`.
+- Polices : 4 graisses, car la maquette les utilise (Nunito 600 et 800 pour les titres, Nunito Sans 400 et 700 pour le texte), en `.woff2` avec `@font-face` et `font-display: swap`. La maquette Figma et les consignes des profs passent en priorité.
+- Composants en BEM, un seul jeu de règles par bloc, sans règle propre à une page : en-tête, menu, vague, accroche, étiquette, bouton, carrousel, carte de sortie, étapes, témoignage, pied de page, plus l’utilitaire `.sr-only`.
+- Menu : popover natif du TP 5, plein écran sombre avec un fondu (`@starting-style`, `allow-discrete`), page bloquée quand il est ouvert. Le logo clair du menu ouvert a été ajouté dans le `<nav>`, car le panneau passe au-dessus de l’en-tête. Le validateur CSS ne connaît pas encore `@starting-style`, qui vient du code fourni au TP 5.
+- Marges verticales vers le bas uniquement, et `display: flow-root` sur les sections colorées pour bloquer la fuite des marges.
+- Menu ouvert : en le testant au clavier, la touche Tab sortait du panneau et allait sur le bouton de l’accroche, caché dessous. Le TP 5 demande que le focus ne soit jamais caché sous le panneau : tant que le menu est ouvert, ce qu’il recouvre passe en `visibility: hidden` (avec `:has()`), ce qui le sort de l’ordre de tabulation.
+- États interactifs : `:hover`, `:focus-visible` et `:active` sur tous les liens et les boutons, comme le demande le TP 5.
+- Focus clavier : un contour en `currentColor`, lisible sur les fonds clairs comme sur le fond sombre (la couleur d’accent ne passait pas sur le vert foncé : 1,97:1).
+- Le bouton « Toutes les sorties du printemps » a une marge intérieure de 12 px au lieu de 24 : dans Figma, son libellé dépasse déjà de la marge, et c’est la seule façon de le garder sur une ligne comme dans la maquette.
+- Les cartes de sortie sont entièrement cliquables grâce au lien du titre étendu (`::after`), pour avoir une cible d’au moins 44 × 44 px sans changer l’affichage.
+- Lighthouse (mobile) : 100 en accessibilité, bonnes pratiques et SEO sur l’accueil, une fiche et le contact ; 99 à 100 en performance.
+- Contrôles : 0 `!important`, 0 sélecteur d’`#id`, aucune hauteur fixe sur un bloc de texte, aucune page qui déborde au zoom 200 %.
+- Pas encore fait : les formes organiques (arche, coins asymétriques), prévues avec le défi de la charte au jalon 3, et la mise en forme des autres pages.
+
 ## Le défi de ma charte
 
 ## L’accessibilité
@@ -35,11 +50,12 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - Le plan d’accès est le dessin de ma maquette Figma, exporté en SVG avec l’aide de l’IA.
 - Les fichiers produits avec l’IA (photos et plan d’accès) contiennent un certificat de provenance (C2PA) ajouté automatiquement, de quelques kilo-octets par fichier. Je les ai gardés par rapidité et praticité. Les originaux sont conservés dans `medias/`.
 - Les icônes SVG, je les ai exportées moi-même depuis Figma : elles pèsent moins de 1 Ko chacune.
+- Les 4 polices sont des `.woff2` limités aux caractères latins (Fontsource, licence OFL) : environ 60 Ko au total, contre 3,8 Mo pour le téléchargement Google Fonts en `.ttf`.
 
 ## Le JavaScript
 
 ## L’IA
 
 - **Demande** : écrire le HTML sémantique des 8 pages (squelette commun avec en-tête, menu et pied de page compris) en suivant le corrigé du TP 5, `CONTENU.md` et la maquette Figma, optimiser les photos et exporter le plan d’accès, en me posant des questions avant chaque étape.
-- **Production** : les 8 pages HTML avec leur en-tête et leur pied de page, les photos en AVIF, le plan d’accès en SVG, les `aria-label` des crédits Unsplash, et des vérifications automatiques (validateur, plan des titres, `alt`, dates, comparaison du texte avec `CONTENU.md`).
-- **Vérifications et corrections** : j’ai fait mes choix à chaque étape (menu d’après Figma, `alt`, filtre comme le corrigé, liens Unsplash sans changer l’affichage). J’avais d’abord reporté l’en-tête et le pied de page au jalon 2, puis je les ai fait remettre dès le HTML, comme au TP 2. J’ai refait moi-même l’export des icônes depuis Figma et renommé les boutons du carrousel pour qu’ils correspondent au HTML. J’ai aussi fait relire le travail par Gemini, et corrigé les phrases de sa proposition qui ne correspondaient pas à la réalité.
+- **Production** : les 8 pages HTML avec leur en-tête et leur pied de page, les photos en AVIF, le plan d’accès en SVG, les `aria-label` des crédits Unsplash, et des vérifications automatiques (validateur, plan des titres, `alt`, dates, comparaison du texte avec `CONTENU.md`). Au jalon 2 : `style.css` (variables, bases, en-tête, menu, pied de page et accueil) et les classes BEM dans le HTML.
+- **Vérifications et corrections** : j’ai fait mes choix à chaque étape (menu d’après Figma, `alt`, filtre comme le corrigé, liens Unsplash sans changer l’affichage). J’avais d’abord reporté l’en-tête et le pied de page au jalon 2, puis je les ai fait remettre dès le HTML, comme au TP 2. J’ai refait moi-même l’export des icônes depuis Figma et renommé les boutons du carrousel pour qu’ils correspondent au HTML. J’ai aussi fait relire le travail par Gemini, et corrigé les phrases de sa proposition qui ne correspondaient pas à la réalité. Au jalon 2, j’ai comparé le rendu à la maquette section par section, choisi de garder l’écart de 4 px du pied de page présent dans Figma, et ajouté moi-même la flèche claire des boutons.
