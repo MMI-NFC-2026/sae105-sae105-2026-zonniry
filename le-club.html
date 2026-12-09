@@ -53,13 +53,12 @@
       <h1>Le club</h1>
       <p>Fondé en 1987, le club compte 180 adhérents de 16 à 82 ans et propose une soixantaine de sorties par an, de la balade du samedi au séjour en montagne.</p>
 
-      <!-- Vidéo Pexels et sous-titres à déposer dans assets/video/ (fichiers à venir) -->
+      <!-- Vidéo sans son : muted, et la légende décrit ce qu’on y voit (TP 2, WCAG 1.2.1) -->
       <figure>
-        <video controls preload="none" poster="assets/video/sortie-cretes.avif" width="1280" height="720">
+        <video controls muted preload="none" poster="assets/video/sortie-cretes.avif" width="1280" height="720">
           <source src="assets/video/sortie-cretes.mp4" type="video/mp4">
-          <track kind="subtitles" src="assets/video/sortie-cretes.vtt" srclang="fr" label="Français" default>
         </video>
-        <figcaption>Une sortie sur les crêtes — 1 min 30, sous-titrée</figcaption>
+        <figcaption>Une sortie sur les crêtes, filmée par drone&nbsp;: le groupe fait une pause sur les rochers du sommet, au-dessus d’une large vallée (36 s, sans son).</figcaption>
       </figure>
 
       <section>
@@ -95,24 +94,12 @@
 
       <section>
         <h2>Nos partenaires</h2>
-        <!-- Logos provisoires (pictogramme + nom) : les vrais logos arrivent plus tard -->
+        <!-- Partenaires fictifs : logos dessinés dans la maquette (page Composants), le alt est le nom du partenaire (TP 3) -->
         <ul>
-          <li>
-            <img src="assets/icons/logo-triangle.svg" alt="" width="24" height="24">
-            Sports Montagne 25
-          </li>
-          <li>
-            <img src="assets/icons/logo-hexagone.svg" alt="" width="24" height="24">
-            Les Gîtes des Crêtes
-          </li>
-          <li>
-            <img src="assets/icons/logo-coeur.svg" alt="" width="24" height="24">
-            Pharmacie de la Vallée
-          </li>
-          <li>
-            <img src="assets/icons/logo-soleil.svg" alt="" width="24" height="24">
-            Office de tourisme du Lomont
-          </li>
+          <li><img src="assets/img/partenaires/sports-montagne-25.svg" alt="Sports Montagne 25" width="144" height="135" loading="lazy"></li>
+          <li><img src="assets/img/partenaires/gites-des-cretes.svg" alt="Les Gîtes des Crêtes" width="144" height="135" loading="lazy"></li>
+          <li><img src="assets/img/partenaires/pharmacie-de-la-vallee.svg" alt="Pharmacie de la Vallée" width="144" height="135" loading="lazy"></li>
+          <li><img src="assets/img/partenaires/office-de-tourisme-du-lomont.svg" alt="Office de tourisme du Lomont" width="144" height="153" loading="lazy"></li>
         </ul>
       </section>
     </main>

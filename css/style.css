@@ -170,7 +170,8 @@ ol,
 dl,
 figure,
 blockquote,
-address {
+address,
+form {
   margin: 0 0 var(--espace-l);
 }
 
@@ -557,6 +558,15 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   margin: 0;
   font-size: var(--taille-petit);
   color: var(--texte-doux);
+}
+
+/* --- Liste des sorties (page Les sorties) : les cartes empilées, comme sur l'accueil --- */
+.liste-sorties {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+  padding: 0;
+  list-style: none;
 }
 
 /* --- Carte de sortie (accueil, sorties, fiches) --- */
