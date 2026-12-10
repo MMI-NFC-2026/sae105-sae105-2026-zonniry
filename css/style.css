@@ -560,6 +560,50 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   color: var(--texte-doux);
 }
 
+/* --- Niveaux de difficulté (page Les sorties, ticket client #2) ---
+   Une carte par niveau, même ordre de lignes partout pour comparer d'un coup d'œil. */
+.niveaux {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  padding: 0;
+  list-style: none;
+}
+
+.niveau {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-l);
+  padding: var(--espace-xl);
+  border-radius: var(--rayon-l) var(--rayon-s); /* coins de l'encadré de la maquette : 24 / 8 / 24 / 8 */
+  background-color: var(--surface-alt);
+}
+
+.niveau__infos {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch; /* toute la largeur de la carte : au zoom 200 %, les mots longs passent à la ligne */
+  gap: var(--espace-l);
+  margin: 0;
+}
+
+.niveau__libelle {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-m);
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+/* La valeur s'aligne sous le libellé : icône (20 px, fixée par ses attributs width/height) + espace (12 px) = 32 px */
+.niveau__valeur {
+  margin: 0 0 0 var(--espace-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 /* --- Liste des sorties (page Les sorties) : les cartes empilées, comme sur l'accueil --- */
 .liste-sorties {
   display: flex;
