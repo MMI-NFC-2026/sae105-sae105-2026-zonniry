@@ -51,39 +51,39 @@
       </nav>
 
       <h1>Contact et adhésion</h1>
-      <p>Une question sur une sortie, le niveau demandé, l’adhésion&#8239;? Écrivez-nous, ou passez à la permanence du vendredi soir.</p>
+      <p class="chapo">Une question sur une sortie, le niveau demandé, l’adhésion&#8239;? Écrivez-nous, ou passez à la permanence du vendredi soir.</p>
 
-      <form action="#" method="post">
+      <form class="formulaire" action="#" method="post">
         <!-- action : à brancher sur un service (Netlify Forms) -->
-        <p>
-          <label for="contact-nom">Nom</label>
-          <input id="contact-nom" name="nom" type="text" autocomplete="name" required>
+        <p class="champ">
+          <label class="champ__libelle" for="contact-nom">Nom</label>
+          <input class="champ__saisie" id="contact-nom" name="nom" type="text" autocomplete="name" required>
         </p>
-        <p>
-          <label for="contact-courriel">Courriel</label>
-          <input id="contact-courriel" name="courriel" type="email" autocomplete="email" required aria-describedby="contact-courriel-aide">
-          <span id="contact-courriel-aide">Pour vous répondre — jamais transmis.</span>
+        <p class="champ">
+          <label class="champ__libelle" for="contact-courriel">Courriel</label>
+          <input class="champ__saisie" id="contact-courriel" name="courriel" type="email" autocomplete="email" required aria-describedby="contact-courriel-aide">
+          <span class="champ__aide" id="contact-courriel-aide">Pour vous répondre — jamais transmis.</span>
         </p>
-        <p>
-          <label for="contact-telephone">Téléphone (facultatif)</label>
-          <input id="contact-telephone" name="telephone" type="tel" autocomplete="tel">
+        <p class="champ">
+          <label class="champ__libelle" for="contact-telephone">Téléphone (facultatif)</label>
+          <input class="champ__saisie" id="contact-telephone" name="telephone" type="tel" autocomplete="tel">
         </p>
-        <p>
-          <label for="contact-objet">Objet</label>
-          <select id="contact-objet" name="objet">
+        <p class="champ">
+          <label class="champ__libelle" for="contact-objet">Objet</label>
+          <select class="champ__saisie" id="contact-objet" name="objet">
             <option>Inscription à une sortie</option>
             <option>Adhésion</option>
             <option>Prêt de matériel</option>
             <option>Autre</option>
           </select>
         </p>
-        <p>
-          <label for="contact-message">Message</label>
-          <textarea id="contact-message" name="message" rows="5" required></textarea>
+        <p class="champ">
+          <label class="champ__libelle" for="contact-message">Message</label>
+          <textarea class="champ__saisie champ__saisie--message" id="contact-message" name="message" rows="4" required></textarea>
         </p>
-        <p>
-          <input id="contact-consentement" name="consentement" type="checkbox" required>
-          <label for="contact-consentement">J’accepte que mes données servent uniquement à traiter ma demande.</label>
+        <p class="case">
+          <input class="case__saisie" id="contact-consentement" name="consentement" type="checkbox" required>
+          <label class="case__libelle" for="contact-consentement">J’accepte que mes données servent uniquement à traiter ma demande.</label>
         </p>
         <button class="bouton" type="submit">
           Envoyer le message
@@ -91,33 +91,33 @@
         </button>
       </form>
 
-      <section>
+      <section class="flux">
         <h2>Nous trouver</h2>
-        <ul>
-          <li>
-            <img src="assets/icons/lieu.svg" alt="Adresse" width="16" height="16">
+        <ul class="coordonnees">
+          <li class="coordonnees__ligne">
+            <img class="coordonnees__icone" src="assets/icons/lieu.svg" alt="Adresse" width="16" height="16">
             Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans
           </li>
-          <li>
-            <img src="assets/icons/horloge.svg" alt="Horaires" width="16" height="16">
+          <li class="coordonnees__ligne">
+            <img class="coordonnees__icone" src="assets/icons/horloge.svg" alt="Horaires" width="16" height="16">
             permanence le vendredi, 18 h – 20 h
           </li>
-          <li>
-            <img src="assets/icons/courriel.svg" alt="Courriel" width="16" height="16">
+          <li class="coordonnees__ligne">
+            <img class="coordonnees__icone" src="assets/icons/courriel.svg" alt="Courriel" width="16" height="16">
             <a href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
           </li>
-          <li>
-            <img src="assets/icons/telephone.svg" alt="Téléphone" width="16" height="16">
+          <li class="coordonnees__ligne">
+            <img class="coordonnees__icone" src="assets/icons/telephone.svg" alt="Téléphone" width="16" height="16">
             <a href="tel:+33353010044">03 53 01 00 44</a>
           </li>
         </ul>
 
-        <figure>
-          <img src="assets/img/plan-acces.avif" alt="Carte de Pont-de-Roide-Vermondans, avec un repère sur la rue des Forges, au bord du Doubs." width="800" height="513" loading="lazy">
-          <figcaption>
+        <figure class="plan">
+          <img class="plan__image" src="assets/img/plan-acces.avif" alt="Carte de Pont-de-Roide-Vermondans, avec un repère sur la rue des Forges, au bord du Doubs." width="800" height="513" loading="lazy">
+          <figcaption class="plan__legende">
             Plan d’accès&nbsp;: Maison des associations, 12 rue des Forges, Pont-de-Roide-Vermondans.
             <a href="https://www.openstreetmap.org/search?query=12%20rue%20des%20Forges%2C%2025150%20Pont-de-Roide-Vermondans">Ouvrir le plan dans OpenStreetMap</a>
-            <small>Carte © les contributeurs d’OpenStreetMap</small>
+            <small class="plan__credit">Carte © les contributeurs d’OpenStreetMap</small>
           </figcaption>
         </figure>
       </section>

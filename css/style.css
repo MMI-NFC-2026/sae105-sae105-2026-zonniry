@@ -644,8 +644,106 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   line-height: 1.55;
 }
 
+/* Message : 132 px de haut au minimum, comme dans la maquette (2 × 64 px + 4 px) */
+.champ__saisie--message {
+  min-height: calc(var(--espace-4xl) * 2 + var(--espace-xs));
+  resize: vertical;
+}
+
+.champ__aide {
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
 .champ__saisie:hover {
   border-color: var(--texte);
+}
+
+/* --- Formulaire de contact : un champ tous les 24 px, le bouton garde sa largeur --- */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+  margin-block-end: var(--espace-xl);
+}
+
+.formulaire .bouton {
+  align-self: flex-start;
+}
+
+/* --- Case à cocher : 24 px, mêmes bordure et coins que les champs ---
+   appearance: none retire la case du navigateur ; la coche est l'icône de la maquette */
+.case {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  margin: 0;
+}
+
+.case__saisie {
+  flex-shrink: 0;
+  width: var(--espace-xl);
+  height: var(--espace-xl);
+  margin: 0;
+  border: 1.5px solid var(--texte-doux);
+  border-radius: var(--rayon-s);
+  background-color: var(--surface);
+  appearance: none;
+  cursor: pointer;
+}
+
+.case__saisie:hover {
+  border-color: var(--texte);
+}
+
+.case__saisie:checked {
+  background: var(--surface) url("../assets/icons/coche.svg") center / var(--espace-l) no-repeat;
+}
+
+.case__libelle {
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+/* --- Coordonnées (page Contact) : icône de 16 px devant chaque ligne --- */
+.coordonnees {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  padding: 0;
+  list-style: none;
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+}
+
+.coordonnees__ligne {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-s);
+  overflow-wrap: anywhere; /* zoom 200 % : l'adresse de courriel passe à la ligne */
+}
+
+.coordonnees__icone {
+  flex-shrink: 0;
+}
+
+/* --- Plan d'accès : coins asymétriques comme les encadrés --- */
+.plan__image {
+  width: 100%;
+  border-radius: var(--rayon-l) var(--rayon-s);
+}
+
+.plan__legende {
+  margin-block-start: var(--espace-xl);
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+.plan__credit {
+  display: block;
 }
 
 /* --- Filtres (page Les sorties) : encadré aux coins asymétriques, comme les niveaux --- */
