@@ -35,9 +35,10 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - Focus clavier : un contour en `currentColor`, lisible sur les fonds clairs comme sur le fond sombre (la couleur d’accent ne passait pas sur le vert foncé : 1,97:1).
 - Le bouton « Toutes les sorties du printemps » a une marge intérieure de 12 px au lieu de 24 : dans Figma, son libellé dépasse déjà de la marge, et c’est la seule façon de le garder sur une ligne comme dans la maquette.
 - Les cartes de sortie sont entièrement cliquables grâce au lien du titre étendu (`::after`), pour avoir une cible d’au moins 44 × 44 px sans changer l’affichage.
-- Lighthouse (mobile) : 100 en accessibilité, bonnes pratiques et SEO sur l’accueil, une fiche et le contact ; 99 à 100 en performance.
+- Lighthouse (mobile), sur les 8 pages à la fin du jalon 3 : 100 en accessibilité, bonnes pratiques et SEO ; 98 à 100 en performance ; entre 104 et 342 Ko par page.
 - Contrôles : 0 `!important`, 0 sélecteur d’`#id`, aucune hauteur fixe sur un bloc de texte, aucune page qui déborde au zoom 200 %.
-- Pas encore fait : les formes organiques (arche, coins asymétriques), prévues avec le défi de la charte au jalon 3, et la mise en forme des autres pages.
+- Jalon 3 : mise en forme des autres pages, une par une d’après Figma et validée à chaque fois (fil d’Ariane, chapô, champs de formulaire, filtres, fiches, club, contact, mentions légales, 404), en réutilisant les mêmes blocs (`champ`, `chapo`, `flux`…) plutôt que des règles propres à une page.
+- Un filet d’un pixel apparaissait sous les vagues sur grand écran ou avec un zoom : le tracé de la vague dépasse maintenant un peu sous son cadre et une ombre d’1 px couvre le haut, sans marge négative.
 
 ## Le défi de ma charte
 
@@ -59,6 +60,8 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - Vidéo : elle n’a pas de son. Des sous-titres n’auraient rien à transcrire : comme au TP 2 (WCAG 1.2.1), elle a `muted` et une légende qui décrit ce qu’on y voit. Le kit parlait d’une vidéo « sous-titrée », sans doute prévue avec du son ; la légende a été changée aussi dans Figma.
 - Formulaires : chaque champ a son `label` relié par `for`/`id`, les bons `type` et `autocomplete`, et le texte d’aide du courriel est relié par `aria-describedby`.
 - Les 11 liens « Unsplash » des crédits menaient vers 11 photos différentes avec le même intitulé : chacun a maintenant un `aria-label` distinct (« Unsplash : Accroche, photo de Gregory DALLEAU »…). Le texte visible « Unsplash » ne change pas, donc la maquette est respectée, et l’étiquette commence par ce texte visible pour rester cohérente avec ce qui est affiché.
+
+- Vérification finale (les 5 gestes du brief) : 0 erreur au validateur W3C (HTML et CSS, hors `@starting-style` du TP 5), aucun texte sous 4,5:1, parcours complet au clavier avec un contour de focus visible et jamais caché, aucun débordement au zoom 200 % sur les 8 pages, Lighthouse à 100 en accessibilité partout.
 
 ## Le poids des pages
 
