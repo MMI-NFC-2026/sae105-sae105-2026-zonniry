@@ -43,21 +43,21 @@
       </nav>
     </header>
 
-    <main id="contenu">
-      <p>ERREUR 404</p>
+    <main class="espace-ample" id="contenu">
+      <p class="code-erreur">ERREUR 404</p>
       <h1>Cette page s’est égarée en chemin</h1>
       <p>La page que vous cherchez n’existe plus ou a changé d’adresse. Essayez une recherche, ou retournez à l’accueil pour retrouver nos prochaines sorties.</p>
 
-      <form action="#" role="search">
+      <form class="recherche" action="#" role="search">
         <!-- action : à brancher sur un moteur de recherche du site -->
-        <p>
-          <label for="recherche">Rechercher sur le site</label>
-          <img src="/assets/icons/recherche.svg" alt="" width="24" height="24">
-          <input id="recherche" name="q" type="search" placeholder="Mot-clé ou nom de sortie">
+        <p class="recherche__champ">
+          <label class="champ__libelle" for="recherche">Rechercher sur le site</label>
+          <img class="recherche__icone" src="/assets/icons/recherche.svg" alt="" width="24" height="24">
+          <input class="champ__saisie recherche__saisie" id="recherche" name="q" type="search" placeholder="Mot-clé ou nom de sortie">
         </p>
         <button class="bouton bouton--large" type="submit">
           Rechercher
-          <img src="/assets/icons/fleche-clair.svg" alt="" width="24" height="24">
+          <img src="/assets/icons/recherche-clair.svg" alt="" width="24" height="24">
         </button>
       </form>
 
