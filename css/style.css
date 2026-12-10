@@ -124,7 +124,7 @@ body {
   line-height: 1.55;
   color: var(--texte);
   background-color: var(--surface);
-  overflow-wrap: break-word; /* zoom 200 % : un mot trop long se coupe au lieu de déborder */
+  overflow-wrap: anywhere; /* zoom 200 % : un mot trop long se coupe au lieu de déborder */
 }
 
 img,
@@ -141,9 +141,11 @@ h2,
 h3 {
   margin: 0 0 var(--espace-l);
   font-family: var(--police-titres);
+  overflow-wrap: anywhere; /* zoom 200 % : un mot long comme « Raquettes » passe à la ligne au lieu de déborder */
 }
 
 h1 {
+  margin-block-end: var(--espace-xl); /* 24 px sous le h1 des pages intérieures, comme dans la maquette */
   font-size: var(--taille-titre-1);
   font-weight: 800;
   line-height: 1.05;
@@ -221,6 +223,21 @@ textarea {
    pour que les fonds colorés des sections aillent, eux, jusqu'aux bords */
 main > * {
   padding-inline: var(--gouttiere);
+}
+
+/* 48 px entre le dernier bloc et la vague du pied de page, comme dans la maquette.
+   Sauf sur l'accueil, dont la dernière section a déjà ses propres marges intérieures */
+main {
+  padding-block-end: var(--espace-3xl);
+}
+
+main:has(> .section:last-child) {
+  padding-block-end: 0;
+}
+
+main > :last-child,
+main > :last-child > :last-child {
+  margin-block-end: 0;
 }
 
 
@@ -448,6 +465,7 @@ html:has(.menu:popover-open) body > :not(.en-tete),
 
 .accroche__titre {
   margin-block-start: var(--espace-l);
+  margin-block-end: var(--espace-l); /* l'accroche de l'accueil garde 16 px */
 }
 
 .accroche__chapo {
@@ -560,12 +578,231 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   color: var(--texte-doux);
 }
 
+/* --- Fil d'Ariane (toutes les pages intérieures) ---
+   Style « Petit » de la maquette ; la barre oblique est ajoutée en CSS,
+   avec un texte de remplacement vide pour que les lecteurs d'écran ne la lisent pas */
+.fil-ariane {
+  padding-block-start: var(--espace-xl);
+  margin-block-end: var(--espace-xl);
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+.fil-ariane__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fil-ariane__liste li + li::before {
+  content: "/" / "";
+  margin-inline-end: var(--espace-s);
+}
+
+.fil-ariane a {
+  text-decoration: none;
+}
+
+.fil-ariane a:hover {
+  text-decoration: underline;
+}
+
+/* --- Chapô : le paragraphe d'introduction sous le h1 (style « Chapô » de la maquette) --- */
+.chapo {
+  margin-block-end: var(--espace-xl);
+  font-size: var(--taille-chapo);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+/* --- Champ de formulaire : libellé au-dessus, saisie de 48 px de haut ---
+   Bordure en --texte-doux (6,34:1) : un champ doit se voir (contraste 3:1 minimum) */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+  margin: 0;
+}
+
+.champ__libelle {
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.champ__saisie {
+  width: 100%;
+  min-height: var(--espace-3xl);
+  padding: var(--espace-s) var(--espace-m);
+  border: 1.5px solid var(--texte-doux);
+  border-radius: var(--rayon-s);
+  background-color: var(--surface);
+  color: var(--texte);
+  line-height: 1.55;
+}
+
+.champ__saisie:hover {
+  border-color: var(--texte);
+}
+
+/* --- Filtres (page Les sorties) : encadré aux coins asymétriques, comme les niveaux --- */
+.filtres {
+  margin-inline: var(--gouttiere);
+  margin-block-end: var(--espace-xl);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-l) var(--rayon-s);
+  background-color: var(--surface-alt);
+}
+
+.filtres__titre {
+  margin-block-end: var(--espace-m);
+  font-family: var(--police-corps);
+  font-size: var(--taille-corps);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.filtres__formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  margin: 0;
+}
+
+.filtres__formulaire .bouton {
+  align-self: flex-start; /* le bouton garde la largeur de son texte, les champs prennent toute la largeur */
+}
+
+/* --- Fiche d'une sortie (crêtes du Lomont, raquettes au Ballon d'Alsace) ---
+   Modèle : la fiche « Les crêtes du Lomont » de la maquette.
+   Les blocs de la fiche sont séparés de 48 px ; l'en-tête est resserré (12 px). */
+.fiche {
+  padding-block-start: var(--espace-xl); /* 24 px + les 24 px sous le fil d'Ariane = 48 px */
+}
+
+.fiche > * {
+  margin-block-end: var(--espace-3xl);
+}
+
+.fiche__en-tete {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-m);
+}
+
+.fiche__en-tete > * {
+  margin: 0;
+}
+
+.fiche__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+}
+
+.fiche__image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.fiche__legende {
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+.fiche__section > :last-child {
+  margin-block-end: 0;
+}
+
+/* « À prévoir » : style « Citation » de la maquette, plus discret qu'un Titre/2 */
+.fiche__sous-titre {
+  margin-block-end: var(--espace-s);
+  font-size: var(--taille-citation);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* --- Infos pratiques (fiches) : encadré aux coins asymétriques --- */
+.infos-pratiques {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  padding: var(--espace-xl);
+  border-radius: var(--rayon-l) var(--rayon-s);
+  background-color: var(--surface-alt);
+}
+
+.infos-pratiques__ligne {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+}
+
+.infos-pratiques__libelle {
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+.infos-pratiques__valeur {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* --- Liste à coches (le parcours) --- */
+.liste-cochee {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  padding: 0;
+  list-style: none;
+}
+
+.liste-cochee__element {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  line-height: 1.55;
+}
+
+.liste-cochee__icone {
+  flex-shrink: 0;
+}
+
+/* --- Galerie de photos (fiches) : deux images carrées côte à côte --- */
+.galerie {
+  display: flex;
+  gap: var(--espace-s);
+}
+
+.galerie__figure {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.galerie__image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
 /* --- Niveaux de difficulté (page Les sorties, ticket client #2) ---
    Une carte par niveau, même ordre de lignes partout pour comparer d'un coup d'œil. */
 .niveaux {
   display: flex;
   flex-direction: column;
   gap: var(--espace-l);
+  margin-block-end: var(--espace-xl);
   padding: 0;
   list-style: none;
 }
@@ -841,4 +1078,15 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Titre de section au style « Corps gras » de la maquette (ex. « 6 sorties ce printemps ») :
+   la hiérarchie reste un h2, seule l'apparence change */
+.titre-discret {
+  margin-block-end: var(--espace-xl);
+  font-family: var(--police-corps);
+  font-size: var(--taille-corps);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0;
 }

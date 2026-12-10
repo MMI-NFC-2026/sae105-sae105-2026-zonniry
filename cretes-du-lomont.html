@@ -43,44 +43,46 @@
     </header>
 
     <main id="contenu">
-      <nav aria-label="Fil d’Ariane">
-        <ol>
+      <nav class="fil-ariane" aria-label="Fil d’Ariane">
+        <ol class="fil-ariane__liste">
           <li><a href="index.html">Accueil</a></li>
           <li><a href="sorties.html">Les sorties</a></li>
           <li><a href="cretes-du-lomont.html" aria-current="page">Les crêtes du Lomont</a></li>
         </ol>
       </nav>
 
-      <article>
-        <p>Moyen</p>
-        <h1>Les crêtes du Lomont</h1>
-        <p>Une boucle sur la ligne de crête qui domine la vallée du Doubs, avec la vue sur les Alpes par temps clair. Un classique du club, magnifique au printemps, quand la forêt reverdit.</p>
+      <article class="fiche">
+        <header class="fiche__en-tete">
+          <p class="etiquette">Moyen</p>
+          <h1>Les crêtes du Lomont</h1>
+          <p class="chapo">Une boucle sur la ligne de crête qui domine la vallée du Doubs, avec la vue sur les Alpes par temps clair. Un classique du club, magnifique au printemps, quand la forêt reverdit.</p>
+        </header>
 
-        <figure>
-          <img src="assets/img/item-1-les-cretes-du-lomont.avif" alt="Une crête boisée, vue sur une vallée." width="800" height="533">
-          <figcaption>Sur la crête, à mi-parcours&nbsp;: la vallée du Doubs en contrebas.</figcaption>
+        <figure class="fiche__figure">
+          <img class="fiche__image" src="assets/img/item-1-les-cretes-du-lomont.avif" alt="Une crête boisée, vue sur une vallée." width="800" height="533">
+          <figcaption class="fiche__legende">Sur la crête, à mi-parcours&nbsp;: la vallée du Doubs en contrebas.</figcaption>
         </figure>
 
-        <dl>
-          <div>
-            <dt>Date</dt>
-            <dd><time datetime="2027-03-07T09:00">dimanche 7 mars 2027, départ 9 h</time></dd>
+        <dl class="infos-pratiques">
+          <div class="infos-pratiques__ligne">
+            <dt class="infos-pratiques__libelle">Date</dt>
+            <dd class="infos-pratiques__valeur"><time datetime="2027-03-07T09:00">dimanche 7 mars 2027, départ 9 h</time></dd>
           </div>
-          <div>
-            <dt>Distance</dt>
-            <dd>14 km</dd>
+          <div class="infos-pratiques__ligne">
+            <dt class="infos-pratiques__libelle">Distance</dt>
+            <dd class="infos-pratiques__valeur">14 km</dd>
           </div>
-          <div>
-            <dt>Dénivelé</dt>
-            <dd>520 m</dd>
+          <div class="infos-pratiques__ligne">
+            <dt class="infos-pratiques__libelle">Dénivelé</dt>
+            <dd class="infos-pratiques__valeur">520 m</dd>
           </div>
-          <div>
-            <dt>Durée</dt>
-            <dd>5 h, pause comprise</dd>
+          <div class="infos-pratiques__ligne">
+            <dt class="infos-pratiques__libelle">Durée</dt>
+            <dd class="infos-pratiques__valeur">5 h, pause comprise</dd>
           </div>
-          <div>
-            <dt>Niveau</dt>
-            <dd>moyen&nbsp;: bonne condition physique</dd>
+          <div class="infos-pratiques__ligne">
+            <dt class="infos-pratiques__libelle">Niveau</dt>
+            <dd class="infos-pratiques__valeur">moyen&nbsp;: bonne condition physique</dd>
           </div>
         </dl>
 
@@ -91,41 +93,43 @@
           </a>
         </p>
 
-        <section>
+        <section class="fiche__section">
           <h2>Le parcours</h2>
-          <ul>
-            <li>
-              <img src="assets/icons/coche.svg" alt="" width="24" height="24">
+          <ul class="liste-cochee">
+            <li class="liste-cochee__element">
+              <img class="liste-cochee__icone" src="assets/icons/coche.svg" alt="" width="24" height="24">
               Départ de Pont-de-Roide par le sentier des carrières
             </li>
-            <li>
-              <img src="assets/icons/coche.svg" alt="" width="24" height="24">
+            <li class="liste-cochee__element">
+              <img class="liste-cochee__icone" src="assets/icons/coche.svg" alt="" width="24" height="24">
               Montée régulière vers la crête&nbsp;: 300 m sur 3 km
             </li>
-            <li>
-              <img src="assets/icons/coche.svg" alt="" width="24" height="24">
+            <li class="liste-cochee__element">
+              <img class="liste-cochee__icone" src="assets/icons/coche.svg" alt="" width="24" height="24">
               Pique-nique au belvédère, à l’abri du vent
             </li>
-            <li>
-              <img src="assets/icons/coche.svg" alt="" width="24" height="24">
+            <li class="liste-cochee__element">
+              <img class="liste-cochee__icone" src="assets/icons/coche.svg" alt="" width="24" height="24">
               Retour par la forêt, en descente douce
             </li>
           </ul>
         </section>
 
-        <section>
-          <h2>À prévoir</h2>
+        <section class="fiche__section">
+          <h2 class="fiche__sous-titre">À prévoir</h2>
           <p>Chaussures de randonnée montantes, deux litres d’eau, un pique-nique, un coupe-vent et une couche chaude pour les pauses&nbsp;: en mars, la crête reste fraîche.</p>
         </section>
 
-        <section>
+        <section class="fiche__section">
           <h2>En images</h2>
-          <figure>
-            <img src="assets/img/fiche-1-galerie-1.avif" alt="Un groupe de randonneurs sur un sentier forestier." width="800" height="800" loading="lazy">
-          </figure>
-          <figure>
-            <img src="assets/img/fiche-1-galerie-2.avif" alt="Une pause pique-nique face à la vue." width="800" height="800" loading="lazy">
-          </figure>
+          <div class="galerie">
+            <figure class="galerie__figure">
+              <img class="galerie__image" src="assets/img/fiche-1-galerie-1.avif" alt="Un groupe de randonneurs sur un sentier forestier." width="800" height="800" loading="lazy">
+            </figure>
+            <figure class="galerie__figure">
+              <img class="galerie__image" src="assets/img/fiche-1-galerie-2.avif" alt="Une pause pique-nique face à la vue." width="800" height="800" loading="lazy">
+            </figure>
+          </div>
         </section>
       </article>
 

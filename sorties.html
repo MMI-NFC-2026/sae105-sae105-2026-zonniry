@@ -43,15 +43,15 @@
     </header>
 
     <main id="contenu">
-      <nav aria-label="Fil d’Ariane">
-        <ol>
+      <nav class="fil-ariane" aria-label="Fil d’Ariane">
+        <ol class="fil-ariane__liste">
           <li><a href="index.html">Accueil</a></li>
           <li><a href="sorties.html" aria-current="page">Les sorties</a></li>
         </ol>
       </nav>
 
       <h1>Les sorties du printemps</h1>
-      <p>Rendez-vous sur le parking de la Maison des associations, sauf mention contraire. Covoiturage organisé au départ.</p>
+      <p class="chapo">Rendez-vous sur le parking de la Maison des associations, sauf mention contraire. Covoiturage organisé au départ.</p>
 
       <!-- Ticket client #2 : expliquer les trois niveaux -->
       <section>
@@ -123,21 +123,21 @@
         </ul>
       </section>
 
-      <section>
-        <h2>Filtrer les sorties</h2>
-        <form action="sorties.html">
-          <p>
-            <label for="niveau">Niveau</label>
-            <select id="niveau" name="niveau">
+      <section class="filtres">
+        <h2 class="filtres__titre">Filtrer les sorties</h2>
+        <form class="filtres__formulaire" action="sorties.html">
+          <p class="champ">
+            <label class="champ__libelle" for="niveau">Niveau</label>
+            <select class="champ__saisie" id="niveau" name="niveau">
               <option>Tous</option>
               <option>Facile</option>
               <option>Moyen</option>
               <option>Sportif</option>
             </select>
           </p>
-          <p>
-            <label for="mois">Mois</label>
-            <select id="mois" name="mois">
+          <p class="champ">
+            <label class="champ__libelle" for="mois">Mois</label>
+            <select class="champ__saisie" id="mois" name="mois">
               <option>Mars 2027</option>
               <option>Avril 2027</option>
               <option>Mai 2027</option>
@@ -151,7 +151,7 @@
       </section>
 
       <section>
-        <h2>6 sorties ce printemps</h2>
+        <h2 class="titre-discret">6 sorties ce printemps</h2>
         <ul class="liste-sorties">
           <li>
             <article class="carte-sortie">
