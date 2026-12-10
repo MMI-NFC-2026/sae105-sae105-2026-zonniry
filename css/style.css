@@ -59,9 +59,11 @@
   --espace-4xl: 4rem;    /* 64 px */
 
   /* Rayons de la charte */
+  --rayon-xs: 0.25rem;   /*   4 px : petits coins des cartes */
   --rayon-s: 0.5rem;     /*   8 px */
   --rayon-m: 1rem;       /*  16 px */
   --rayon-l: 1.5rem;     /*  24 px */
+  --rayon-xl: 2rem;      /*  32 px : grands coins des cartes */
   --rayon-arche: 9.75rem; /* 156 px */
   --rayon-pilule: 999px;
 
@@ -421,26 +423,33 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   width: 100%;
   height: auto;
   padding-inline: 0;
+  /* Quand la vague tombe entre deux pixels (zoom, écran large), sa première et sa dernière
+     ligne se mélangeaient à la couleur d'à côté : un filet apparaissait au-dessus ou en dessous.
+     - en bas : le tracé descend un peu sous le cadre (V30 dans le SVG) et overflow: visible le laisse dépasser ;
+     - en haut : une ombre d'1 px de la couleur du dessus recouvre la ligne coupée. */
+  overflow: visible;
+  background-color: var(--vague-fond);
+  box-shadow: 0 -1px 0 var(--vague-fond);
 }
 
 .vague--vers-alt {
   color: var(--surface-alt);
-  background-color: var(--surface);
+  --vague-fond: var(--surface); /* couleur du dessus */
 }
 
 .vague--depuis-alt {
   color: var(--surface);
-  background-color: var(--surface-alt);
+  --vague-fond: var(--surface-alt); /* couleur du dessus */
 }
 
 .vague--vers-sombre {
   color: var(--surface-sombre);
-  background-color: var(--surface);
+  --vague-fond: var(--surface); /* couleur du dessus */
 }
 
 .vague--depuis-sombre {
   color: var(--surface);
-  background-color: var(--surface-sombre);
+  --vague-fond: var(--surface-sombre); /* couleur du dessus */
 }
 
 /* --- Sections de l'accueil --- */
@@ -478,6 +487,8 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+  /* Défi « formes organiques » : image en arche (haut en demi-cercle, bas à peine arrondi) */
+  border-radius: var(--rayon-arche) var(--rayon-arche) var(--rayon-s) var(--rayon-s);
 }
 
 /* --- Étiquette (niveau d'une sortie, « Club de randonnée ») --- */
@@ -807,6 +818,7 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+  border-radius: var(--rayon-arche) var(--rayon-arche) var(--rayon-s) var(--rayon-s); /* arche, comme l'accroche */
 }
 
 .fiche__legende {
@@ -892,6 +904,9 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
+  /* Arche sur une image carrée : 50 % donne un demi-cercle quelle que soit la largeur ;
+     la syntaxe « horizontal / vertical » garde les coins du bas à 8 px */
+  border-radius: 50% 50% var(--rayon-s) var(--rayon-s) / 50% 50% var(--rayon-s) var(--rayon-s);
 }
 
 /* --- Flux de texte : chaque élément séparé de 24 px (page Le club, comme la maquette) --- */
@@ -1113,7 +1128,10 @@ html:has(.menu:popover-open) body > :not(.en-tete),
 /* --- Carte de sortie (accueil, sorties, fiches) --- */
 .carte-sortie {
   position: relative; /* repère pour le lien étendu à toute la carte */
+  overflow: hidden; /* la photo suit les coins de la carte */
   border: 1px solid var(--bordure);
+  /* Défi « formes organiques » : coins asymétriques, 32 px en haut à gauche et en bas à droite, 4 px ailleurs */
+  border-radius: var(--rayon-xl) var(--rayon-xs);
   background-color: var(--surface);
 }
 
