@@ -551,6 +551,9 @@ html:has(.menu:popover-open) body > :not(.en-tete),
 
 /* --- Carrousel des prochaines sorties (accueil) ---
    Pour l'instant, les cartes s'empilent comme dans la maquette ; le défilement arrive avec le JS (jalon 3). */
+/* Sans JavaScript, les cartes s'empilent comme dans la maquette : tout reste visible.
+   Avec JavaScript, js/script.js ajoute .carrousel--actif : carrousel horizontal du cours (R112),
+   flex + overflow + scroll-snap, une carte à la fois, et les flèches de la maquette. */
 .carrousel {
   display: flex;
   flex-direction: column;
@@ -560,11 +563,41 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   list-style: none;
 }
 
+.carrousel--actif {
+  flex-direction: row;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-block-end: var(--espace-s); /* la barre ne colle pas au bas des cartes */
+  /* Barre de défilement gardée : elle montre tout de suite qu'on peut faire défiler (accessibilité).
+     Fine et aux couleurs de la charte pour rester dans la DA. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--texte-doux) transparent;
+}
+
+.carrousel--actif > .carrousel__item {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+/* Défilement doux seulement si l'utilisateur n'a pas demandé à réduire les animations */
+@media (prefers-reduced-motion: no-preference) {
+  .carrousel--actif {
+    scroll-behavior: smooth;
+  }
+}
+
 .carrousel__commandes {
   display: flex;
   align-items: center;
   gap: var(--espace-m);
   margin-block-end: var(--espace-xl);
+}
+
+/* L'attribut hidden doit l'emporter sur display: flex (commandes cachées sans JS) */
+.carrousel__commandes[hidden] {
+  display: none;
 }
 
 .carrousel__bouton {
@@ -581,6 +614,13 @@ html:has(.menu:popover-open) body > :not(.en-tete),
 
 .carrousel__bouton:active {
   transform: scale(0.94);
+}
+
+/* Au début ou à la fin : le bouton reste atteignable au clavier (aria-disabled, pas disabled),
+   pour que le focus ne disparaisse pas, mais il s'efface */
+.carrousel__bouton[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .carrousel__etat {

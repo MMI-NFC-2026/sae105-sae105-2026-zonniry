@@ -9,6 +9,7 @@
     <link rel="icon" href="assets/icons/logo-boussole.svg" type="image/svg+xml">
 
     <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/script.js"></script>
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -63,7 +64,7 @@
       <section class="section section--alt">
         <h2>Les prochaines sorties</h2>
         <p>Chaque sortie est encadrée par un animateur diplômé. Inscription obligatoire, au plus tard le vendredi.</p>
-        <ul class="carrousel">
+        <ul class="carrousel" id="carrousel-sorties" aria-label="Prochaines sorties">
           <li class="carrousel__item">
             <article class="carte-sortie">
               <img class="carte-sortie__image" src="assets/img/item-1-les-cretes-du-lomont.avif" alt="Une crête boisée, vue sur une vallée." width="800" height="533" loading="lazy">
@@ -117,15 +118,16 @@
           </li>
         </ul>
 
-        <!-- Commandes du carrousel : rendues actives par le JavaScript (jalon 3) -->
-        <div class="carrousel__commandes">
-          <button class="carrousel__bouton" type="button">
-            <img src="assets/icons/carrousel-precedent.svg" alt="Sortie précédente" width="48" height="48">
+        <!-- Commandes du carrousel : cachées sans JavaScript (les cartes sont alors empilées),
+             affichées et rendues actives par js/script.js -->
+        <div class="carrousel__commandes" hidden>
+          <button class="carrousel__bouton" type="button" data-direction="-1" aria-controls="carrousel-sorties" aria-label="Sortie précédente">
+            <img src="assets/icons/carrousel-precedent.svg" alt="" width="48" height="48">
           </button>
-          <button class="carrousel__bouton" type="button">
-            <img src="assets/icons/carrousel-suivant.svg" alt="Sortie suivante" width="48" height="48">
+          <button class="carrousel__bouton" type="button" data-direction="1" aria-controls="carrousel-sorties" aria-label="Sortie suivante">
+            <img src="assets/icons/carrousel-suivant.svg" alt="" width="48" height="48">
           </button>
-          <p class="carrousel__etat">Sortie 1 sur 3</p>
+          <p class="carrousel__etat" aria-live="polite">Sortie 1 sur 3</p>
         </div>
 
         <p>

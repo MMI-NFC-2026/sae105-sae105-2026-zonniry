@@ -72,6 +72,12 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 
 ## Le JavaScript
 
+- Un seul script, `js/script.js`, chargé en `<script type="module">` comme dans les TP R112 : le carrousel des prochaines sorties de l’accueil, en JavaScript vanilla, sans bibliothèque.
+- Amélioration progressive : sans JavaScript, les trois cartes sont empilées comme dans la maquette, tout le contenu reste visible. Le script ajoute la classe `carrousel--actif`, qui transforme la liste en carrousel horizontal (base du cours : `display: flex`, `overflow`, `scroll-snap-type: x mandatory`, `scroll-snap-align: center`, `flex: 0 0 100%`), puis affiche les flèches de la maquette.
+- Les flèches font défiler d’une carte (écart mesuré avec `getBoundingClientRect()`, comme dans le cours) et le texte « Sortie 1 sur 3 » se met à jour, y compris quand on glisse au doigt ; il est annoncé aux lecteurs d’écran (`aria-live`). Les boutons ont un `aria-label` et pilotent la liste (`aria-controls`). Au début et à la fin, le bouton s’efface avec `aria-disabled` plutôt que `disabled`, pour que le focus clavier ne disparaisse pas. Le défilement doux est coupé si l’utilisateur demande à réduire les animations.
+- Choix personnel sur la barre de défilement du carrousel : elle s’affichait sous les cartes sur ordinateur et cassait la DA, donc je l’ai d’abord fait retirer. Après réflexion, je l’ai fait remettre, car sans elle on ne voit pas directement que c’est un carrousel : c’est un vrai problème d’accessibilité. Elle est gardée, mais fine et aux couleurs de la charte (`scrollbar-width: thin`, `scrollbar-color` en `--texte-doux`), avec un petit espace sous les cartes. Les flèches et le texte « Sortie 1 sur 3 » de la maquette le signalent aussi, et sans JavaScript il n’y a pas de carrousel du tout (cartes empilées).
+- Cette partie a été assez facile et rapide. Il faut faire attention aux éléments que le navigateur ajoute de lui-même, comme cette barre de défilement, et peser la DA face à l’accessibilité : ici, l’accessibilité l’a emporté.
+
 ## L’IA
 
 - **Demande** : écrire le HTML sémantique des 8 pages (squelette commun avec en-tête, menu et pied de page compris) en suivant le corrigé du TP 5, `CONTENU.md` et la maquette Figma, optimiser les photos, préparer la vidéo, les logos des partenaires et le plan d’accès, en me posant des questions avant chaque étape.
