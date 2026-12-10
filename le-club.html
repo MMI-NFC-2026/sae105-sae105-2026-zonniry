@@ -51,51 +51,51 @@
       </nav>
 
       <h1>Le club</h1>
-      <p>Fondé en 1987, le club compte 180 adhérents de 16 à 82 ans et propose une soixantaine de sorties par an, de la balade du samedi au séjour en montagne.</p>
+      <p class="chapo">Fondé en 1987, le club compte 180 adhérents de 16 à 82 ans et propose une soixantaine de sorties par an, de la balade du samedi au séjour en montagne.</p>
 
       <!-- Vidéo sans son : muted, et la légende décrit ce qu’on y voit (TP 2, WCAG 1.2.1) -->
-      <figure>
-        <video controls muted preload="none" poster="assets/video/sortie-cretes.avif" width="1280" height="720">
+      <figure class="video">
+        <video class="video__lecteur" controls muted preload="none" poster="assets/video/sortie-cretes.avif" width="1280" height="720">
           <source src="assets/video/sortie-cretes.mp4" type="video/mp4">
         </video>
-        <figcaption>Une sortie sur les crêtes, filmée par drone&nbsp;: le groupe fait une pause sur les rochers du sommet, au-dessus d’une large vallée (36 s, sans son).</figcaption>
+        <figcaption class="video__legende">Une sortie sur les crêtes, filmée par drone&nbsp;: le groupe fait une pause sur les rochers du sommet, au-dessus d’une large vallée (36 s, sans son).</figcaption>
       </figure>
 
-      <section>
+      <section class="flux">
         <h2>Notre histoire</h2>
         <p>Le club est né d’un groupe de collègues de l’usine qui marchaient le dimanche matin sur le Lomont. Ils ont balisé leurs premiers sentiers avec des pots de peinture achetés en commun.</p>
         <p>Aujourd’hui, douze animateurs bénévoles encadrent les sorties, le club entretient 40 km de sentiers balisés et organise chaque été une semaine de randonnée en montagne.</p>
       </section>
 
-      <figure>
-        <blockquote>
+      <figure class="citation">
+        <blockquote class="citation__texte">
           <p>«&nbsp;On ne vient pas pour aller vite. On vient pour arriver ensemble.&nbsp;»</p>
         </blockquote>
-        <figcaption>— Pierre Jacquot, animateur depuis 1995</figcaption>
+        <figcaption class="citation__auteur">— Pierre Jacquot, animateur depuis 1995</figcaption>
       </figure>
 
-      <section>
+      <section class="flux">
         <h2>L’équipe</h2>
-        <ul>
-          <li>
-            <h3>Fatou Diallo</h3>
-            <p>Présidente</p>
+        <ul class="equipe">
+          <li class="equipe__membre">
+            <h3 class="equipe__nom">Fatou Diallo</h3>
+            <p class="equipe__role">Présidente</p>
           </li>
-          <li>
-            <h3>Pierre Jacquot</h3>
-            <p>Animateur</p>
+          <li class="equipe__membre">
+            <h3 class="equipe__nom">Pierre Jacquot</h3>
+            <p class="equipe__role">Animateur</p>
           </li>
-          <li>
-            <h3>Romain Bobillier</h3>
-            <p>Responsable des sentiers</p>
+          <li class="equipe__membre">
+            <h3 class="equipe__nom">Romain Bobillier</h3>
+            <p class="equipe__role">Responsable des sentiers</p>
           </li>
         </ul>
       </section>
 
-      <section>
+      <section class="flux">
         <h2>Nos partenaires</h2>
         <!-- Partenaires fictifs : logos dessinés dans la maquette (page Composants), le alt est le nom du partenaire (TP 3) -->
-        <ul>
+        <ul class="partenaires">
           <li><img src="assets/img/partenaires/sports-montagne-25.svg" alt="Sports Montagne 25" width="144" height="135" loading="lazy"></li>
           <li><img src="assets/img/partenaires/gites-des-cretes.svg" alt="Les Gîtes des Crêtes" width="144" height="135" loading="lazy"></li>
           <li><img src="assets/img/partenaires/pharmacie-de-la-vallee.svg" alt="Pharmacie de la Vallée" width="144" height="135" loading="lazy"></li>

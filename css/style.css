@@ -796,6 +796,109 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   object-fit: cover;
 }
 
+/* --- Flux de texte : chaque élément séparé de 24 px (page Le club, comme la maquette) --- */
+.flux {
+  margin-block-end: var(--espace-xl);
+}
+
+.flux > * {
+  margin-block-end: var(--espace-xl);
+}
+
+.flux > :last-child {
+  margin-block-end: 0;
+}
+
+/* --- Vidéo avec sa légende (page Le club) : coins asymétriques comme les encadrés --- */
+.video {
+  margin-block-end: var(--espace-xl);
+}
+
+.video__lecteur {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--rayon-l) var(--rayon-s);
+  background-color: var(--surface-sombre); /* le temps que l'image d'aperçu arrive */
+  object-fit: cover;
+}
+
+.video__legende {
+  margin-block-start: var(--espace-xl);
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+/* --- Citation encadrée (page Le club) : style « Citation » de la maquette --- */
+.citation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  margin-inline: var(--gouttiere);
+  margin-block-end: var(--espace-xl);
+  padding: var(--espace-xl);
+  border-radius: var(--rayon-l) var(--rayon-s);
+  background-color: var(--surface-alt);
+}
+
+.citation__texte {
+  margin: 0;
+  font-family: var(--police-titres);
+  font-size: var(--taille-citation);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.citation__texte > p {
+  margin: 0;
+}
+
+.citation__auteur {
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+/* --- Équipe : nom en gras, rôle en petit gris --- */
+.equipe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.equipe__membre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+}
+
+.equipe__nom {
+  margin: 0;
+  font-family: var(--police-corps);
+  font-size: var(--taille-corps);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.equipe__role {
+  margin: 0;
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+/* --- Logos des partenaires : deux par ligne --- */
+.partenaires {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 9rem)); /* 144 px, la largeur des logos de la maquette */
+  gap: var(--espace-xl) var(--espace-m);
+  padding: 0;
+  list-style: none;
+}
+
 /* --- Niveaux de difficulté (page Les sorties, ticket client #2) ---
    Une carte par niveau, même ordre de lignes partout pour comparer d'un coup d'œil. */
 .niveaux {
