@@ -12,7 +12,7 @@
 
 - **Nom** : Noah SCHMITT
 - **Groupe** : Gr A1
-- **URL du site** : https://lessemellesdulomont.netlify.app/
+- **URL du site** : https://lessemellesdulomont.noah-schmitt.fr/
 - **URL Figma** : https://www.figma.com/design/EpDZXGgln7zmfqz9KYnSxb
 
 Les quatre champs sont obligatoires. Complète l’adresse de ton site dès ta première mise en ligne.

@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  Code écrit avec l’IA : Claude (Anthropic), modèle Claude Opus 5.5.
+  Prompt (résumé de mes demandes) : « Écris le HTML sémantique de la page « Raquettes au Ballon d’Alsace » en suivant le corrigé du TP 5, CONTENU.md et la maquette Figma (Figma en priorité, puis les consignes des profs) ; puis mets-la en forme d’après Figma, page par page, en me posant des questions avant chaque chose. Ticket client #3 : les photos s’ouvrent en grand, suis bien le rendu du TP 5, avec les boutons et la légende demandés par le client. »
+  Relu, testé et validé par Noah SCHMITT (validateur W3C, clavier, zoom 200 %, Lighthouse).
+-->
 <html lang="fr">
   <head>
     <meta charset="utf-8">
@@ -24,6 +29,7 @@
         <img src="assets/icons/menu.svg" alt="Ouvrir le menu" width="24" height="24">
       </button>
 
+      <!-- Interaction R112 « menu rétractable » : sans JavaScript, attribut popover (corrigé du TP 5 ; source : https://developer.mozilla.org/fr/docs/Web/API/Popover_API). Visible sur toutes les pages, par exemple https://lessemellesdulomont.noah-schmitt.fr/ -->
       <nav class="menu" id="menu-principal" popover aria-label="Navigation principale">
         <div class="menu__entete">
           <p class="menu__logo" aria-hidden="true">
@@ -46,9 +52,9 @@
     <main id="contenu">
       <nav class="fil-ariane" aria-label="Fil d’Ariane">
         <ol class="fil-ariane__liste">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="sorties.html">Les sorties</a></li>
-          <li><a href="raquettes-ballon-alsace.html" aria-current="page">Raquettes au Ballon d’Alsace</a></li>
+          <li class="fil-ariane__element"><a class="fil-ariane__lien" href="index.html">Accueil</a></li>
+          <li class="fil-ariane__element"><a class="fil-ariane__lien" href="sorties.html">Les sorties</a></li>
+          <li class="fil-ariane__element"><a class="fil-ariane__lien" href="raquettes-ballon-alsace.html" aria-current="page">Raquettes au Ballon d’Alsace</a></li>
         </ol>
       </nav>
 

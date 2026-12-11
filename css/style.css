@@ -3,6 +3,13 @@
    Du général au particulier (CM 7) : 1. variables · 2. bases · 3. blocs · 4. utilitaires
    Pensée pour le téléphone, comme la maquette Figma (360 px de large).
    Polices : Nunito 600 et 800 (titres), Nunito Sans 400 et 700 (texte).
+
+   Code écrit avec l’IA : Claude (Anthropic), modèle Claude Opus 5.5.
+   Prompt (résumé de mes demandes) : « Pose le système de la charte en CSS (variables, polices,
+   échelles) comme au TP, puis l’en-tête, le menu et le pied de page ; mets ensuite chaque page en
+   forme d’après la maquette Figma, page par page, et fais le défi des formes organiques ; traite
+   les tickets #2 (niveaux) et #3 (photos en grand) ; pose-moi des questions avant chaque chose. »
+   Relu, testé et validé par Noah SCHMITT.
    ========================================================================== */
 
 
@@ -73,7 +80,7 @@
 
   /* Durées d'animation (CM 9) */
   --duree: 0.2s;
-  --duree-mouvement: 0.3s;
+  --duree-mouvement: 0.25s; /* 150 à 250 ms, comme le recommande le cours */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -306,7 +313,8 @@ main > :last-child > :last-child {
   transform: scale(0.94);
 }
 
-/* --- Menu en popover (TP 5) : plein écran sombre, apparition en fondu --- */
+/* --- Menu en popover (TP 5) : plein écran sombre, apparition en fondu ---
+   Interaction R112, visible sur toutes les pages : https://lessemellesdulomont.noah-schmitt.fr/ */
 .menu {
   inset: 0;
   width: auto;
@@ -649,16 +657,16 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   list-style: none;
 }
 
-.fil-ariane__liste li + li::before {
+.fil-ariane__element + .fil-ariane__element::before {
   content: "/" / "";
   margin-inline-end: var(--espace-s);
 }
 
-.fil-ariane a {
+.fil-ariane__lien {
   text-decoration: none;
 }
 
-.fil-ariane a:hover {
+.fil-ariane__lien:hover {
   text-decoration: underline;
 }
 
@@ -1003,7 +1011,7 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   letter-spacing: -0.01em;
 }
 
-.citation__texte > p {
+.citation__paragraphe {
   margin: 0;
 }
 
@@ -1207,11 +1215,11 @@ html:has(.lightbox[open]) {
 /* Animations du TP 5 : la photo grandit, le fond apparaît en fondu (sauf si l'on réduit les animations) */
 @media (prefers-reduced-motion: no-preference) {
   .lightbox[open] {
-    animation: lightbox-ouverture 300ms ease-out;
+    animation: lightbox-ouverture var(--duree-mouvement) ease-out;
   }
 
   .lightbox[open]::backdrop {
-    animation: lightbox-fondu 300ms ease-out;
+    animation: lightbox-fondu var(--duree-mouvement) ease-out;
   }
 }
 
