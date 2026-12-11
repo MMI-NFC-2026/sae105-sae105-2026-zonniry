@@ -1,0 +1,1415 @@
+/* ==========================================================================
+   Les Semelles du Lomont — feuille de style unique
+   Du général au particulier (CM 7) : 1. variables · 2. bases · 3. blocs · 4. utilitaires
+   Pensée pour le téléphone, comme la maquette Figma (360 px de large).
+   Polices : Nunito 600 et 800 (titres), Nunito Sans 400 et 700 (texte).
+   ========================================================================== */
+
+
+/* 1. Variables — relevées dans la collection « Charte » de Figma
+   -------------------------------------------------------------------------- */
+:root {
+  /* Palette de la charte (valeurs brutes) */
+  --vert-nuit: #1d2a20;
+  --vert-foret: #233428;
+  --vert-mousse: #3b6637;
+  --vert-lichen: #4f5b4c;
+  --vert-tendre: #d8e5c0;
+  --vert-pale: #e4e7d4;
+  --greige: #f4f1e8;
+  --lin: #f5ede3;
+  --sauge: #c8ccb2;
+  --terre-cuite: #a4552e;
+
+  /* Rôles d'interface : nommés par ce qu'ils font, jamais par leur couleur */
+  --surface: var(--greige);
+  --surface-alt: var(--vert-pale);
+  --surface-badge: var(--vert-tendre);
+  --surface-sombre: var(--vert-foret);
+  --surface-voile: var(--lin);
+  --texte: var(--vert-nuit);
+  --texte-doux: var(--vert-lichen);       /* 6,34:1 sur --surface */
+  --texte-inverse: var(--greige);         /* 11,67:1 sur --surface-sombre */
+  --texte-inverse-doux: var(--vert-tendre); /* 9,97:1 sur --surface-sombre */
+  --accent: var(--vert-mousse);           /* 5,92:1 sur --surface */
+  --accent-secondaire: var(--terre-cuite);
+  --bordure: var(--sauge);                /* décor seulement : 1,46:1, jamais pour un champ */
+  --filet-inverse: rgb(245 237 227 / 0.2); /* --surface-voile à 20 %, sur fond sombre */
+
+  /* Polices */
+  --police-titres: "Nunito", system-ui, sans-serif;
+  --police-corps: "Nunito Sans", system-ui, sans-serif;
+
+  /* Tailles de texte (Figma : 14 · 17 · 20 · 24 · 29 · 35 px) */
+  --taille-petit: 0.875rem;
+  --taille-corps: 1.0625rem;
+  --taille-chapo: 1.25rem;
+  --taille-citation: 1.5rem;
+  --taille-titre-2: 1.8125rem;
+  --taille-titre-1: 2.1875rem;
+
+  /* Échelle d'espacement de la charte, en rem (8 px = 0.5rem) */
+  --espace-xs: 0.25rem;  /*  4 px */
+  --espace-s: 0.5rem;    /*  8 px */
+  --espace-m: 0.75rem;   /* 12 px */
+  --espace-l: 1rem;      /* 16 px */
+  --espace-xl: 1.5rem;   /* 24 px */
+  --espace-2xl: 2rem;    /* 32 px */
+  --espace-3xl: 3rem;    /* 48 px */
+  --espace-4xl: 4rem;    /* 64 px */
+
+  /* Rayons de la charte */
+  --rayon-xs: 0.25rem;   /*   4 px : petits coins des cartes */
+  --rayon-s: 0.5rem;     /*   8 px */
+  --rayon-m: 1rem;       /*  16 px */
+  --rayon-l: 1.5rem;     /*  24 px */
+  --rayon-xl: 2rem;      /*  32 px : grands coins des cartes */
+  --rayon-arche: 9.75rem; /* 156 px */
+  --rayon-pilule: 999px;
+
+  /* Les deux seules valeurs en px, exprès : elles n'ont pas à grandir avec le texte (CM 8) */
+  --gouttiere: 24px;     /* marge latérale de la maquette mobile */
+  --cible: 44px;         /* cible tactile minimale (CM 6) */
+
+  /* Durées d'animation (CM 9) */
+  --duree: 0.2s;
+  --duree-mouvement: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree-mouvement: 0s;
+  }
+}
+
+
+/* 2. Bases
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Nunito";
+  src: url("../assets/fonts/nunito-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("../assets/fonts/nunito-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../assets/fonts/nunito-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../assets/fonts/nunito-sans-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-corps);
+  font-size: var(--taille-corps);
+  line-height: 1.55;
+  color: var(--texte);
+  background-color: var(--surface);
+  overflow-wrap: anywhere; /* zoom 200 % : un mot trop long se coupe au lieu de déborder */
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Titres : styles de texte Figma « Titre/1 », « Titre/2 » et « Titre/Carte » */
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--espace-l);
+  font-family: var(--police-titres);
+  overflow-wrap: anywhere; /* zoom 200 % : un mot long comme « Raquettes » passe à la ligne au lieu de déborder */
+}
+
+h1 {
+  margin-block-end: var(--espace-xl); /* 24 px sous le h1 des pages intérieures, comme dans la maquette */
+  font-size: var(--taille-titre-1);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--taille-titre-2);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: var(--taille-chapo);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Marges verticales dans un seul sens : vers le bas */
+p,
+ul,
+ol,
+dl,
+figure,
+blockquote,
+address,
+form {
+  margin: 0 0 var(--espace-l);
+}
+
+address {
+  font-style: normal;
+}
+
+small {
+  font-size: inherit; /* la taille vient du bloc qui contient la mention */
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+  transition: color var(--duree), background-color var(--duree);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:active {
+  opacity: 0.75;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Les champs ne dépassent jamais (zoom 200 %) ; leur mise en forme arrive au jalon 3 */
+input,
+select,
+textarea {
+  max-width: 100%;
+  font: inherit;
+}
+
+/* Focus clavier : la couleur du texte de l'élément, lisible sur fond clair comme sombre */
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Le contenu ne touche pas les bords : la gouttière sur les enfants de main (TP 4),
+   pour que les fonds colorés des sections aillent, eux, jusqu'aux bords */
+main > * {
+  padding-inline: var(--gouttiere);
+}
+
+/* 48 px entre le dernier bloc et la vague du pied de page, comme dans la maquette.
+   Sauf sur l'accueil, dont la dernière section a déjà ses propres marges intérieures */
+main {
+  padding-block-end: var(--espace-3xl);
+}
+
+main:has(> .section:last-child) {
+  padding-block-end: 0;
+}
+
+main > :last-child,
+main > :last-child > :last-child {
+  margin-block-end: 0;
+}
+
+
+/* 3. Blocs
+   -------------------------------------------------------------------------- */
+
+/* --- Lien d'évitement : invisible jusqu'au premier Tab --- */
+.lien-evitement {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--espace-s);
+  inset-inline-start: var(--espace-s);
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-s);
+  color: var(--texte-inverse);
+  background-color: var(--surface-sombre);
+  transform: translateY(-200%);
+}
+
+.lien-evitement:focus-visible {
+  transform: none;
+}
+
+/* --- En-tête (8 pages) --- */
+.en-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--espace-4xl);
+  padding-inline: var(--gouttiere) var(--espace-m);
+  border-block-end: 1px solid var(--bordure);
+  background-color: var(--surface);
+}
+
+.en-tete__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  min-height: var(--cible);
+  font-family: var(--police-titres);
+  font-size: var(--taille-chapo);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.en-tete__bouton {
+  display: grid;
+  transition: background-color var(--duree), transform var(--duree-mouvement);
+  place-items: center;
+  width: var(--espace-3xl);
+  height: var(--espace-3xl);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon-pilule);
+  background-color: transparent;
+}
+
+.en-tete__bouton:hover {
+  background-color: var(--surface-alt);
+}
+
+.en-tete__bouton:active {
+  transform: scale(0.94);
+}
+
+/* --- Menu en popover (TP 5) : plein écran sombre, apparition en fondu --- */
+.menu {
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--espace-m) var(--espace-4xl) var(--gouttiere);
+  border: 0;
+  color: var(--texte-inverse);
+  background-color: var(--surface-sombre);
+  opacity: 0;
+  transition: opacity var(--duree),
+              overlay var(--duree) allow-discrete,
+              display var(--duree) allow-discrete;
+}
+
+/* display: flex seulement quand il est ouvert, sinon le menu ne se fermerait plus */
+.menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3xl);
+  opacity: 1;
+}
+
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+  }
+}
+
+/* La page ne défile plus tant que le menu est ouvert */
+html:has(.menu:popover-open) {
+  overflow: hidden;
+}
+
+/* Le focus n'est jamais caché sous le panneau (TP 5) : tant que le menu est ouvert,
+   ce qu'il recouvre est masqué, donc sorti de l'ordre de tabulation */
+html:has(.menu:popover-open) body > :not(.en-tete),
+.en-tete:has(.menu:popover-open) > :not(.menu) {
+  visibility: hidden;
+}
+
+.menu__entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--espace-4xl);
+}
+
+.menu__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  margin: 0;
+  font-family: var(--police-titres);
+  font-size: var(--taille-chapo);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.menu__fermer {
+  display: grid;
+  transition: background-color var(--duree), transform var(--duree-mouvement);
+  place-items: center;
+  width: var(--espace-3xl);
+  height: var(--espace-3xl);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon-pilule);
+  background-color: transparent;
+}
+
+.menu__fermer:hover {
+  background-color: var(--filet-inverse);
+}
+
+.menu__fermer:active {
+  transform: scale(0.94);
+}
+
+.menu__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  font-family: var(--police-titres);
+  font-size: var(--taille-titre-2);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.menu__lien:hover {
+  text-decoration: underline;
+}
+
+.menu__lien[aria-current="page"] {
+  color: var(--texte-inverse-doux);
+}
+
+/* --- Vagues : séparateurs en SVG en ligne entre deux fonds de couleur ---
+   Le fond de la vague reprend la section d'avant, son dessin celle d'après. */
+.vague {
+  width: 100%;
+  height: auto;
+  padding-inline: 0;
+  /* Quand la vague tombe entre deux pixels (zoom, écran large), sa première et sa dernière
+     ligne se mélangeaient à la couleur d'à côté : un filet apparaissait au-dessus ou en dessous.
+     - en bas : le tracé descend un peu sous le cadre (V30 dans le SVG) et overflow: visible le laisse dépasser ;
+     - en haut : une ombre d'1 px de la couleur du dessus recouvre la ligne coupée. */
+  overflow: visible;
+  background-color: var(--vague-fond);
+  box-shadow: 0 -1px 0 var(--vague-fond);
+}
+
+.vague--vers-alt {
+  color: var(--surface-alt);
+  --vague-fond: var(--surface); /* couleur du dessus */
+}
+
+.vague--depuis-alt {
+  color: var(--surface);
+  --vague-fond: var(--surface-alt); /* couleur du dessus */
+}
+
+.vague--vers-sombre {
+  color: var(--surface-sombre);
+  --vague-fond: var(--surface); /* couleur du dessus */
+}
+
+.vague--depuis-sombre {
+  color: var(--surface);
+  --vague-fond: var(--surface-sombre); /* couleur du dessus */
+}
+
+/* --- Sections de l'accueil --- */
+.section {
+  display: flow-root; /* bloque la fuite des marges (CM 8) */
+  padding-block: var(--espace-4xl);
+}
+
+.section--alt {
+  background-color: var(--surface-alt);
+}
+
+.section > :last-child {
+  margin-block-end: 0;
+}
+
+/* --- Accroche (accueil) --- */
+.accroche {
+  display: flow-root;
+  padding-block: var(--espace-3xl) var(--espace-4xl);
+}
+
+.accroche__titre {
+  margin-block-start: var(--espace-l);
+  margin-block-end: var(--espace-l); /* l'accroche de l'accueil garde 16 px */
+}
+
+.accroche__chapo {
+  font-size: var(--taille-chapo);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+.accroche__image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  /* Défi « formes organiques » : image en arche (haut en demi-cercle, bas à peine arrondi) */
+  border-radius: var(--rayon-arche) var(--rayon-arche) var(--rayon-s) var(--rayon-s);
+}
+
+/* --- Étiquette (niveau d'une sortie, « Club de randonnée ») --- */
+.etiquette {
+  display: inline-block;
+  margin: 0;
+  padding: var(--espace-xs) var(--espace-m);
+  border-radius: var(--rayon-pilule);
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  background-color: var(--surface-badge);
+}
+
+/* --- Bouton (lien ou bouton) : styles de texte Figma « Bouton » --- */
+.bouton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espace-s);
+  min-height: var(--cible);
+  padding: var(--espace-m) var(--espace-xl);
+  border: 2px solid var(--accent);
+  border-radius: var(--rayon-pilule);
+  font-family: var(--police-corps);
+  font-size: var(--taille-corps);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--texte-inverse);
+  background-color: var(--accent);
+  transition: background-color var(--duree), border-color var(--duree),
+              transform var(--duree-mouvement);
+}
+
+.bouton:hover {
+  border-color: var(--surface-sombre);
+  background-color: var(--surface-sombre);
+}
+
+.bouton:active {
+  transform: translateY(2px);
+}
+
+.bouton--secondaire {
+  border-color: var(--texte);
+  color: var(--texte);
+  background-color: transparent;
+}
+
+.bouton--secondaire:hover {
+  border-color: var(--texte);
+  color: var(--texte-inverse);
+  background-color: var(--texte);
+}
+
+.bouton--large {
+  width: 100%;
+  padding-inline: var(--espace-m); /* le libellé tient sur une ligne, comme dans Figma */
+}
+
+/* --- Carrousel des prochaines sorties (accueil) ---
+   Pour l'instant, les cartes s'empilent comme dans la maquette ; le défilement arrive avec le JS (jalon 3). */
+/* Sans JavaScript, les cartes s'empilent comme dans la maquette : tout reste visible.
+   Avec JavaScript, js/script.js ajoute .carrousel--actif : carrousel horizontal du cours (R112),
+   flex + overflow + scroll-snap, une carte à la fois, et les flèches de la maquette. */
+.carrousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+  margin-block-end: var(--espace-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.carrousel--actif {
+  flex-direction: row;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-block-end: var(--espace-s); /* la barre ne colle pas au bas des cartes */
+  /* Barre de défilement gardée : elle montre tout de suite qu'on peut faire défiler (accessibilité).
+     Fine et aux couleurs de la charte pour rester dans la DA. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--texte-doux) transparent;
+}
+
+.carrousel--actif > .carrousel__item {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+/* Défilement doux seulement si l'utilisateur n'a pas demandé à réduire les animations */
+@media (prefers-reduced-motion: no-preference) {
+  .carrousel--actif {
+    scroll-behavior: smooth;
+  }
+}
+
+.carrousel__commandes {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-m);
+  margin-block-end: var(--espace-xl);
+}
+
+/* L'attribut hidden doit l'emporter sur display: flex (commandes cachées sans JS) */
+.carrousel__commandes[hidden] {
+  display: none;
+}
+
+.carrousel__bouton {
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon-pilule);
+  background-color: transparent;
+  transition: opacity var(--duree), transform var(--duree-mouvement);
+}
+
+.carrousel__bouton:hover {
+  opacity: 0.8;
+}
+
+.carrousel__bouton:active {
+  transform: scale(0.94);
+}
+
+/* Au début ou à la fin : le bouton reste atteignable au clavier (aria-disabled, pas disabled),
+   pour que le focus ne disparaisse pas, mais il s'efface */
+.carrousel__bouton[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.carrousel__etat {
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--texte-doux);
+}
+
+/* --- Fil d'Ariane (toutes les pages intérieures) ---
+   Style « Petit » de la maquette ; la barre oblique est ajoutée en CSS,
+   avec un texte de remplacement vide pour que les lecteurs d'écran ne la lisent pas */
+.fil-ariane {
+  padding-block-start: var(--espace-xl);
+  margin-block-end: var(--espace-xl);
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+.fil-ariane__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fil-ariane__liste li + li::before {
+  content: "/" / "";
+  margin-inline-end: var(--espace-s);
+}
+
+.fil-ariane a {
+  text-decoration: none;
+}
+
+.fil-ariane a:hover {
+  text-decoration: underline;
+}
+
+/* --- Chapô : le paragraphe d'introduction sous le h1 (style « Chapô » de la maquette) --- */
+.chapo {
+  margin-block-end: var(--espace-xl);
+  font-size: var(--taille-chapo);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+/* --- Champ de formulaire : libellé au-dessus, saisie de 48 px de haut ---
+   Bordure en --texte-doux (6,34:1) : un champ doit se voir (contraste 3:1 minimum) */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+  margin: 0;
+}
+
+.champ__libelle {
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.champ__saisie {
+  width: 100%;
+  min-height: var(--espace-3xl);
+  padding: var(--espace-s) var(--espace-m);
+  border: 1.5px solid var(--texte-doux);
+  border-radius: var(--rayon-s);
+  background-color: var(--surface);
+  color: var(--texte);
+  line-height: 1.55;
+}
+
+/* Message : 132 px de haut au minimum, comme dans la maquette (2 × 64 px + 4 px) */
+.champ__saisie--message {
+  min-height: calc(var(--espace-4xl) * 2 + var(--espace-xs));
+  resize: vertical;
+}
+
+.champ__aide {
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+.champ__saisie:hover {
+  border-color: var(--texte);
+}
+
+/* --- Formulaire de contact : un champ tous les 24 px, le bouton garde sa largeur --- */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+  margin-block-end: var(--espace-xl);
+}
+
+.formulaire .bouton {
+  align-self: flex-start;
+}
+
+/* --- Case à cocher : 24 px, mêmes bordure et coins que les champs ---
+   appearance: none retire la case du navigateur ; la coche est l'icône de la maquette */
+.case {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  margin: 0;
+}
+
+.case__saisie {
+  flex-shrink: 0;
+  width: var(--espace-xl);
+  height: var(--espace-xl);
+  margin: 0;
+  border: 1.5px solid var(--texte-doux);
+  border-radius: var(--rayon-s);
+  background-color: var(--surface);
+  appearance: none;
+  cursor: pointer;
+}
+
+.case__saisie:hover {
+  border-color: var(--texte);
+}
+
+.case__saisie:checked {
+  background: var(--surface) url("../assets/icons/coche.svg") center / var(--espace-l) no-repeat;
+}
+
+.case__libelle {
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+/* --- Coordonnées (page Contact) : icône de 16 px devant chaque ligne --- */
+.coordonnees {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  padding: 0;
+  list-style: none;
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+}
+
+.coordonnees__ligne {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-s);
+  overflow-wrap: anywhere; /* zoom 200 % : l'adresse de courriel passe à la ligne */
+}
+
+.coordonnees__icone {
+  flex-shrink: 0;
+}
+
+/* --- Plan d'accès : coins asymétriques comme les encadrés --- */
+.plan__image {
+  width: 100%;
+  border-radius: var(--rayon-l) var(--rayon-s);
+}
+
+.plan__legende {
+  margin-block-start: var(--espace-xl);
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+.plan__credit {
+  display: block;
+}
+
+/* --- Filtres (page Les sorties) : encadré aux coins asymétriques, comme les niveaux --- */
+.filtres {
+  margin-inline: var(--gouttiere);
+  margin-block-end: var(--espace-xl);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-l) var(--rayon-s);
+  background-color: var(--surface-alt);
+}
+
+.filtres__titre {
+  margin-block-end: var(--espace-m);
+  font-family: var(--police-corps);
+  font-size: var(--taille-corps);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.filtres__formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  margin: 0;
+}
+
+.filtres__formulaire .bouton {
+  align-self: flex-start; /* le bouton garde la largeur de son texte, les champs prennent toute la largeur */
+}
+
+/* --- Fiche d'une sortie (crêtes du Lomont, raquettes au Ballon d'Alsace) ---
+   Modèle : la fiche « Les crêtes du Lomont » de la maquette.
+   Les blocs de la fiche sont séparés de 48 px ; l'en-tête est resserré (12 px). */
+.fiche {
+  padding-block-start: var(--espace-xl); /* 24 px + les 24 px sous le fil d'Ariane = 48 px */
+}
+
+.fiche > * {
+  margin-block-end: var(--espace-3xl);
+}
+
+.fiche__en-tete {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-m);
+}
+
+.fiche__en-tete > * {
+  margin: 0;
+}
+
+.fiche__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+}
+
+.fiche__image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--rayon-arche) var(--rayon-arche) var(--rayon-s) var(--rayon-s); /* arche, comme l'accroche */
+}
+
+.fiche__legende {
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+.fiche__section > :last-child {
+  margin-block-end: 0;
+}
+
+/* « À prévoir » : style « Citation » de la maquette, plus discret qu'un Titre/2 */
+.fiche__sous-titre {
+  margin-block-end: var(--espace-s);
+  font-size: var(--taille-citation);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* --- Infos pratiques (fiches) : encadré aux coins asymétriques --- */
+.infos-pratiques {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  padding: var(--espace-xl);
+  border-radius: var(--rayon-l) var(--rayon-s);
+  background-color: var(--surface-alt);
+}
+
+.infos-pratiques__ligne {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+}
+
+.infos-pratiques__libelle {
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+.infos-pratiques__valeur {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* --- Liste à coches (le parcours) --- */
+.liste-cochee {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  padding: 0;
+  list-style: none;
+}
+
+.liste-cochee__element {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  line-height: 1.55;
+}
+
+.liste-cochee__icone {
+  flex-shrink: 0;
+}
+
+/* --- Galerie de photos (fiches) : deux images carrées côte à côte --- */
+.galerie {
+  display: flex;
+  gap: var(--espace-s);
+}
+
+.galerie__figure {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.galerie__image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  /* Arche sur une image carrée : 50 % donne un demi-cercle quelle que soit la largeur ;
+     la syntaxe « horizontal / vertical » garde les coins du bas à 8 px */
+  border-radius: 50% 50% var(--rayon-s) var(--rayon-s) / 50% 50% var(--rayon-s) var(--rayon-s);
+}
+
+/* --- Flux de texte : chaque élément séparé de 24 px (page Le club, comme la maquette) --- */
+.flux {
+  margin-block-end: var(--espace-xl);
+}
+
+.flux > * {
+  margin-block-end: var(--espace-xl);
+}
+
+.flux > :last-child {
+  margin-block-end: 0;
+}
+
+/* --- Vidéo avec sa légende (page Le club) : coins asymétriques comme les encadrés --- */
+.video {
+  margin-block-end: var(--espace-xl);
+}
+
+.video__lecteur {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--rayon-l) var(--rayon-s);
+  background-color: var(--surface-sombre); /* le temps que l'image d'aperçu arrive */
+  object-fit: cover;
+}
+
+.video__legende {
+  margin-block-start: var(--espace-xl);
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+/* --- Citation encadrée (page Le club) : style « Citation » de la maquette --- */
+.citation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  margin-inline: var(--gouttiere);
+  margin-block-end: var(--espace-xl);
+  padding: var(--espace-xl);
+  border-radius: var(--rayon-l) var(--rayon-s);
+  background-color: var(--surface-alt);
+}
+
+.citation__texte {
+  margin: 0;
+  font-family: var(--police-titres);
+  font-size: var(--taille-citation);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.citation__texte > p {
+  margin: 0;
+}
+
+.citation__auteur {
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+/* --- Équipe : nom en gras, rôle en petit gris --- */
+.equipe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.equipe__membre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+}
+
+.equipe__nom {
+  margin: 0;
+  font-family: var(--police-corps);
+  font-size: var(--taille-corps);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.equipe__role {
+  margin: 0;
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+/* --- Logos des partenaires : deux par ligne --- */
+.partenaires {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 9rem)); /* 144 px, la largeur des logos de la maquette */
+  gap: var(--espace-xl) var(--espace-m);
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Rubrique des mentions légales : titre et texte espacés de 12 px --- */
+.mention > * {
+  margin-block-end: var(--espace-m);
+}
+
+.mention > :last-child {
+  margin-block-end: 0;
+}
+
+.mention__liste {
+  padding-inline-start: var(--espace-xl);
+}
+
+/* --- Page 404 : code d'erreur au style « Titre/1 », en vert --- */
+.code-erreur {
+  padding-block-start: var(--espace-xl); /* pas de fil d'Ariane sur la 404 : 24 px sous l'en-tête, comme dans la maquette */
+  font-family: var(--police-titres);
+  font-size: var(--taille-titre-1);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+/* --- Recherche (page 404) : la loupe est posée dans le champ, à gauche --- */
+.recherche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+}
+
+.recherche__champ {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: var(--espace-m);
+  margin: 0;
+}
+
+.recherche__icone {
+  grid-row: 2;
+  grid-column: 1;
+  margin-inline-start: var(--espace-l);
+  pointer-events: none; /* un clic sur la loupe va dans le champ */
+  position: relative;
+  z-index: 1; /* au-dessus du fond du champ, qui vient après dans le HTML */
+}
+
+.recherche__saisie {
+  grid-row: 2;
+  grid-column: 1;
+  padding-inline-start: calc(var(--espace-l) + var(--espace-xl) + var(--espace-s)); /* 16 + 24 + 8 px : le texte commence après la loupe */
+}
+
+.recherche__saisie::placeholder {
+  color: var(--texte-doux);
+  opacity: 1;
+}
+
+/* --- Niveaux de difficulté (page Les sorties, ticket client #2) ---
+   Une carte par niveau, même ordre de lignes partout pour comparer d'un coup d'œil. */
+.niveaux {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  margin-block-end: var(--espace-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.niveau {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-l);
+  padding: var(--espace-xl);
+  border-radius: var(--rayon-l) var(--rayon-s); /* coins de l'encadré de la maquette : 24 / 8 / 24 / 8 */
+  background-color: var(--surface-alt);
+}
+
+.niveau__infos {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch; /* toute la largeur de la carte : au zoom 200 %, les mots longs passent à la ligne */
+  gap: var(--espace-l);
+  margin: 0;
+}
+
+.niveau__libelle {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-m);
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+
+/* La valeur s'aligne sous le libellé : icône (20 px, fixée par ses attributs width/height) + espace (12 px) = 32 px */
+.niveau__valeur {
+  margin: 0 0 0 var(--espace-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* --- Liste des sorties (page Les sorties) : les cartes empilées, comme sur l'accueil --- */
+.liste-sorties {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Carte de sortie (accueil, sorties, fiches) --- */
+.carte-sortie {
+  position: relative; /* repère pour le lien étendu à toute la carte */
+  overflow: hidden; /* la photo suit les coins de la carte */
+  border: 1px solid var(--bordure);
+  /* Défi « formes organiques » : coins asymétriques, 32 px en haut à gauche et en bas à droite, 4 px ailleurs */
+  border-radius: var(--rayon-xl) var(--rayon-xs);
+  background-color: var(--surface);
+}
+
+.carte-sortie__image {
+  width: 100%;
+  aspect-ratio: 310 / 176;
+  object-fit: cover;
+}
+
+.carte-sortie__contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-s);
+  padding: var(--espace-l) var(--espace-l) var(--espace-xl);
+}
+
+.carte-sortie__titre {
+  margin: 0;
+}
+
+.carte-sortie__lien {
+  text-decoration: none;
+}
+
+/* Toute la carte devient la cible du lien (≥ 44 × 44 px), sans changer l'affichage */
+.carte-sortie__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.carte-sortie__lien:hover {
+  text-decoration: underline;
+}
+
+.carte-sortie__info {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--texte-doux);
+}
+
+.carte-sortie__icone {
+  width: var(--espace-l);
+  height: var(--espace-l);
+}
+
+/* --- Étapes « Votre première sortie » : numéros générés par un compteur --- */
+.etapes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.etapes__etape {
+  display: grid;
+  grid-template-columns: var(--espace-2xl) 1fr;
+  column-gap: var(--espace-l);
+  counter-increment: etape;
+}
+
+.etapes__etape::before {
+  content: counter(etape);
+  grid-row: span 2;
+  font-family: var(--police-titres);
+  font-size: var(--taille-titre-2);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.etapes__titre {
+  margin-block-end: var(--espace-xs);
+}
+
+.etapes__texte {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+/* --- Témoignage (accueil) --- */
+.temoignage {
+  display: flow-root;
+  margin: 0;
+  padding-block: var(--espace-4xl);
+  color: var(--texte-inverse);
+  background-color: var(--surface-sombre);
+}
+
+.temoignage__citation {
+  margin: 0 0 var(--espace-l);
+  font-family: var(--police-titres);
+  font-size: var(--taille-citation);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.temoignage__texte {
+  margin: 0;
+}
+
+.temoignage__auteur {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--texte-inverse-doux);
+}
+
+/* --- Pied de page (8 pages) --- */
+.pied-de-page {
+  display: flow-root;
+  padding: 0 var(--gouttiere) var(--espace-3xl);
+  color: var(--texte-inverse);
+  background-color: var(--surface-sombre);
+}
+
+.pied-de-page__vague {
+  width: calc(100% + 2 * var(--gouttiere));
+  max-width: none;
+  margin: 0 calc(-1 * var(--gouttiere)) var(--espace-4xl);
+}
+
+.pied-de-page__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  min-height: var(--cible);
+  margin-block-end: var(--espace-xl);
+  font-family: var(--police-titres);
+  font-size: var(--taille-citation);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.pied-de-page__adresse {
+  margin-block-end: var(--espace-xl);
+}
+
+.pied-de-page__ligne {
+  margin-block-end: var(--espace-xs);
+}
+
+.pied-de-page__ligne--club {
+  line-height: 1.2;
+}
+
+.pied-de-page__contact {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  min-height: var(--cible);
+}
+
+.pied-de-page__contact--premier {
+  margin-block-start: var(--espace-xl);
+}
+
+.pied-de-page__contact-lien {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--cible);
+  overflow-wrap: anywhere; /* l'adresse e-mail se coupe au zoom 200 % au lieu de déborder */
+  text-decoration: none;
+}
+
+.pied-de-page__contact-lien:hover {
+  text-decoration: underline;
+}
+
+.pied-de-page__nav {
+  margin-block-end: var(--espace-xl);
+  padding-block-start: var(--espace-xl);
+  border-block-start: 1px solid var(--filet-inverse);
+}
+
+.pied-de-page__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pied-de-page__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  text-decoration: none;
+}
+
+.pied-de-page__lien:hover,
+.pied-de-page__lien[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.pied-de-page__copyright {
+  margin: 0;
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--texte-inverse-doux);
+}
+
+
+
+/* 4. Utilitaires
+   -------------------------------------------------------------------------- */
+
+/* Masqué à l'écran, lu par les lecteurs d'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Titre de section au style « Corps gras » de la maquette (ex. « 6 sorties ce printemps ») :
+   la hiérarchie reste un h2, seule l'apparence change */
+.titre-discret {
+  margin-block-end: var(--espace-xl);
+  font-family: var(--police-corps);
+  font-size: var(--taille-corps);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* Pages au rythme ample de la maquette (mentions légales, 404) : 32 px entre les blocs */
+.espace-ample > * {
+  margin-block-end: var(--espace-2xl);
+}

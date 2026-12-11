@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact et adhésion — Les Semelles du Lomont</title>
+    <meta name="description" content="Écrire au club de randonnée Les Semelles du Lomont, s’inscrire à une sortie ou adhérer : formulaire, adresse, permanence du vendredi soir et plan d’accès.">
+
+    <link rel="icon" href="assets/icons/logo-boussole.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+
+    <header class="en-tete">
+      <a class="en-tete__logo" href="index.html">
+        <img src="assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+        <span>Les Semelles du Lomont</span>
+      </a>
+
+      <button class="en-tete__bouton" type="button" popovertarget="menu-principal">
+        <img src="assets/icons/menu.svg" alt="Ouvrir le menu" width="24" height="24">
+      </button>
+
+      <nav class="menu" id="menu-principal" popover aria-label="Navigation principale">
+        <div class="menu__entete">
+          <p class="menu__logo" aria-hidden="true">
+            <img src="assets/icons/logo-boussole-clair.svg" alt="" width="24" height="24">
+            Les Semelles du Lomont
+          </p>
+          <button class="menu__fermer" type="button" popovertarget="menu-principal" popovertargetaction="hide">
+            <img src="assets/icons/fermer-clair.svg" alt="Fermer le menu" width="24" height="24">
+          </button>
+        </div>
+        <ul class="menu__liste">
+          <li><a class="menu__lien" href="index.html">Accueil</a></li>
+          <li><a class="menu__lien" href="sorties.html">Les sorties</a></li>
+          <li><a class="menu__lien" href="le-club.html">Le club</a></li>
+          <li><a class="menu__lien" href="contact.html" aria-current="page">Contact et adhésion</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <nav class="fil-ariane" aria-label="Fil d’Ariane">
+        <ol class="fil-ariane__liste">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="contact.html" aria-current="page">Contact et adhésion</a></li>
+        </ol>
+      </nav>
+
+      <h1>Contact et adhésion</h1>
+      <p class="chapo">Une question sur une sortie, le niveau demandé, l’adhésion&#8239;? Écrivez-nous, ou passez à la permanence du vendredi soir.</p>
+
+      <form class="formulaire" action="#" method="post">
+        <!-- action : à brancher sur un service (Netlify Forms) -->
+        <p class="champ">
+          <label class="champ__libelle" for="contact-nom">Nom</label>
+          <input class="champ__saisie" id="contact-nom" name="nom" type="text" autocomplete="name" required>
+        </p>
+        <p class="champ">
+          <label class="champ__libelle" for="contact-courriel">Courriel</label>
+          <input class="champ__saisie" id="contact-courriel" name="courriel" type="email" autocomplete="email" required aria-describedby="contact-courriel-aide">
+          <span class="champ__aide" id="contact-courriel-aide">Pour vous répondre — jamais transmis.</span>
+        </p>
+        <p class="champ">
+          <label class="champ__libelle" for="contact-telephone">Téléphone (facultatif)</label>
+          <input class="champ__saisie" id="contact-telephone" name="telephone" type="tel" autocomplete="tel">
+        </p>
+        <p class="champ">
+          <label class="champ__libelle" for="contact-objet">Objet</label>
+          <select class="champ__saisie" id="contact-objet" name="objet">
+            <option>Inscription à une sortie</option>
+            <option>Adhésion</option>
+            <option>Prêt de matériel</option>
+            <option>Autre</option>
+          </select>
+        </p>
+        <p class="champ">
+          <label class="champ__libelle" for="contact-message">Message</label>
+          <textarea class="champ__saisie champ__saisie--message" id="contact-message" name="message" rows="4" required></textarea>
+        </p>
+        <p class="case">
+          <input class="case__saisie" id="contact-consentement" name="consentement" type="checkbox" required>
+          <label class="case__libelle" for="contact-consentement">J’accepte que mes données servent uniquement à traiter ma demande.</label>
+        </p>
+        <button class="bouton" type="submit">
+          Envoyer le message
+          <img src="assets/icons/fleche-clair.svg" alt="" width="24" height="24">
+        </button>
+      </form>
+
+      <section class="flux">
+        <h2>Nous trouver</h2>
+        <ul class="coordonnees">
+          <li class="coordonnees__ligne">
+            <img class="coordonnees__icone" src="assets/icons/lieu.svg" alt="Adresse" width="16" height="16">
+            Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans
+          </li>
+          <li class="coordonnees__ligne">
+            <img class="coordonnees__icone" src="assets/icons/horloge.svg" alt="Horaires" width="16" height="16">
+            permanence le vendredi, 18 h – 20 h
+          </li>
+          <li class="coordonnees__ligne">
+            <img class="coordonnees__icone" src="assets/icons/courriel.svg" alt="Courriel" width="16" height="16">
+            <a href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
+          </li>
+          <li class="coordonnees__ligne">
+            <img class="coordonnees__icone" src="assets/icons/telephone.svg" alt="Téléphone" width="16" height="16">
+            <a href="tel:+33353010044">03 53 01 00 44</a>
+          </li>
+        </ul>
+
+        <figure class="plan">
+          <img class="plan__image" src="assets/img/plan-acces.avif" alt="Carte de Pont-de-Roide-Vermondans, avec un repère sur la rue des Forges, au bord du Doubs." width="800" height="513" loading="lazy">
+          <figcaption class="plan__legende">
+            Plan d’accès&nbsp;: Maison des associations, 12 rue des Forges, Pont-de-Roide-Vermondans.
+            <a href="https://www.openstreetmap.org/search?query=12%20rue%20des%20Forges%2C%2025150%20Pont-de-Roide-Vermondans">Ouvrir le plan dans OpenStreetMap</a>
+            <small class="plan__credit">Carte © les contributeurs d’OpenStreetMap</small>
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <footer class="pied-de-page">
+      <svg class="vague vague--vers-sombre pied-de-page__vague" aria-hidden="true" focusable="false" width="360" height="28" viewBox="0 0 360 28" preserveAspectRatio="none">
+        <path d="M0 14C45 0 90 0 135 12C180 24 225 28 270 14C315 0 330 2 360 10V30H0V14Z" fill="currentColor"/>
+      </svg>
+
+      <a class="pied-de-page__logo" href="index.html">
+        <img src="assets/icons/logo-boussole-clair.svg" alt="" width="24" height="24">
+        <span>Les Semelles du Lomont</span>
+      </a>
+
+      <address class="pied-de-page__adresse">
+        <p class="pied-de-page__ligne pied-de-page__ligne--club"><strong>Club de randonnée</strong></p>
+        <p class="pied-de-page__ligne">Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans</p>
+        <p class="pied-de-page__ligne">permanence le vendredi, 18 h – 20 h</p>
+        <p class="pied-de-page__contact pied-de-page__contact--premier">
+          <img src="assets/icons/courriel-clair.svg" alt="Courriel" width="20" height="20">
+          <a class="pied-de-page__contact-lien" href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
+        </p>
+        <p class="pied-de-page__contact">
+          <img src="assets/icons/telephone-clair.svg" alt="Téléphone" width="20" height="20">
+          <a class="pied-de-page__contact-lien" href="tel:+33353010044">03 53 01 00 44</a>
+        </p>
+      </address>
+
+      <nav class="pied-de-page__nav" aria-label="Navigation secondaire">
+        <ul class="pied-de-page__liste">
+          <li><a class="pied-de-page__lien" href="sorties.html">Les sorties</a></li>
+          <li><a class="pied-de-page__lien" href="le-club.html">Le club</a></li>
+          <li><a class="pied-de-page__lien" href="contact.html" aria-current="page">Contact et adhésion</a></li>
+          <li><a class="pied-de-page__lien" href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+
+      <p class="pied-de-page__copyright"><small>© 2027 Les Semelles du Lomont — association loi 1901</small></p>
+    </footer>
+  </body>
+</html>
