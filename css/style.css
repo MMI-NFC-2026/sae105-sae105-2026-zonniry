@@ -1111,6 +1111,123 @@ html:has(.menu:popover-open) body > :not(.en-tete),
   opacity: 1;
 }
 
+/* --- Lightbox : photo agrandie des fiches (ticket client #3, TP 5 de R112) ---
+   Un <dialog> plein écran au fond vert sombre de la charte ; la photo est montrée en entier. */
+img[data-full-img] {
+  cursor: pointer; /* comme au TP 5 : on voit que la photo s'ouvre */
+}
+
+.lightbox {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: var(--espace-xl);
+  border: 0;
+  background-color: var(--surface-sombre);
+  color: var(--texte-inverse);
+}
+
+/* display: flex seulement quand il est ouvert, sinon il resterait affiché */
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--espace-xl);
+}
+
+.lightbox::backdrop {
+  background-color: var(--surface-sombre);
+}
+
+.lightbox__haut {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  margin: 0;
+}
+
+/* Photo entière, rectangulaire, dans ses proportions d'origine : rien n'est recadré ;
+   coins légèrement arrondis (8 px), comme les champs */
+.lightbox__image {
+  align-self: center;
+  max-width: 100%;
+  max-height: 60dvh;
+  border-radius: var(--rayon-s);
+}
+
+.lightbox__legende {
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+}
+
+.lightbox__commandes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* précédente à gauche, compteur au milieu, suivante à droite */
+  gap: var(--espace-m);
+}
+
+.lightbox__etat {
+  margin: 0;
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+}
+
+.lightbox__fermer,
+.lightbox__bouton {
+  display: flex;
+  min-width: var(--cible);
+  min-height: var(--cible);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon-pilule);
+  background: none;
+  cursor: pointer;
+  transition: transform var(--duree-mouvement);
+}
+
+.lightbox__fermer:active,
+.lightbox__bouton:active {
+  transform: scale(0.94);
+}
+
+/* La page derrière ne défile pas tant que la photo est ouverte */
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+/* Animations du TP 5 : la photo grandit, le fond apparaît en fondu (sauf si l'on réduit les animations) */
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] {
+    animation: lightbox-ouverture 300ms ease-out;
+  }
+
+  .lightbox[open]::backdrop {
+    animation: lightbox-fondu 300ms ease-out;
+  }
+}
+
+@keyframes lightbox-ouverture {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes lightbox-fondu {
+  from {
+    opacity: 0;
+  }
+}
+
 /* --- Niveaux de difficulté (page Les sorties, ticket client #2) ---
    Une carte par niveau, même ordre de lignes partout pour comparer d'un coup d'œil. */
 .niveaux {

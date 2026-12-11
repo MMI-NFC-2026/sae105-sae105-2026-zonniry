@@ -9,6 +9,7 @@
     <link rel="icon" href="assets/icons/logo-boussole.svg" type="image/svg+xml">
 
     <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="src/js/script.js"></script>
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -59,7 +60,7 @@
         </header>
 
         <figure class="fiche__figure">
-          <img class="fiche__image" src="assets/img/item-2-raquettes.avif" alt="Des randonneurs en raquettes dans la neige." width="800" height="533">
+          <img class="fiche__image" data-full-img="assets/img/item-2-raquettes.avif" src="assets/img/item-2-raquettes.avif" alt="Des randonneurs en raquettes dans la neige." width="800" height="533">
           <figcaption class="fiche__legende">Sur les hauteurs du Ballon, après la forêt.</figcaption>
         </figure>
 
@@ -124,10 +125,10 @@
           <h2>En images</h2>
           <div class="galerie">
             <figure class="galerie__figure">
-              <img class="galerie__image" src="assets/img/fiche-2-galerie-1.avif" alt="Des traces de raquettes dans une forêt enneigée." width="800" height="800" loading="lazy">
+              <img class="galerie__image" data-full-img="assets/img/fiche-2-galerie-1.avif" src="assets/img/fiche-2-galerie-1.avif" alt="Des traces de raquettes dans une forêt enneigée." width="800" height="800" loading="lazy">
             </figure>
             <figure class="galerie__figure">
-              <img class="galerie__image" src="assets/img/fiche-2-galerie-2.avif" alt="Un thermos et des gants posés sur la neige." width="800" height="800" loading="lazy">
+              <img class="galerie__image" data-full-img="assets/img/fiche-2-galerie-2.avif" src="assets/img/fiche-2-galerie-2.avif" alt="Un thermos et des gants posés sur la neige." width="800" height="800" loading="lazy">
             </figure>
           </div>
         </section>
@@ -152,6 +153,29 @@
         </article>
       </section>
     </main>
+
+    <!-- Ticket client #3 : photo agrandie (lightbox), ouverte par src/js/script.js
+         quand on touche une image qui a l'attribut data-full-img (comme au TP 5 de R112) -->
+    <dialog class="lightbox" id="lightbox" aria-label="Photo agrandie">
+      <p class="lightbox__haut">
+        <button class="lightbox__fermer" type="button" aria-label="Fermer la photo">
+          <img src="assets/icons/lightbox-fermer.svg" alt="" width="48" height="48">
+        </button>
+      </p>
+      <figure class="lightbox__figure">
+        <img class="lightbox__image" src="assets/img/item-2-raquettes.avif" alt="">
+        <figcaption class="lightbox__legende"></figcaption>
+      </figure>
+      <div class="lightbox__commandes">
+        <button class="lightbox__bouton" type="button" data-direction="-1" aria-label="Photo précédente">
+          <img src="assets/icons/carrousel-precedent.svg" alt="" width="48" height="48">
+        </button>
+        <p class="lightbox__etat" aria-live="polite">Photo 1 sur 3</p>
+        <button class="lightbox__bouton" type="button" data-direction="1" aria-label="Photo suivante">
+          <img src="assets/icons/carrousel-suivant.svg" alt="" width="48" height="48">
+        </button>
+      </div>
+    </dialog>
 
     <footer class="pied-de-page">
       <svg class="vague vague--vers-sombre pied-de-page__vague" aria-hidden="true" focusable="false" width="360" height="28" viewBox="0 0 360 28" preserveAspectRatio="none">
